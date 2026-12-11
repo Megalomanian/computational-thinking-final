@@ -16,6 +16,7 @@
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{algorithm}
 \usepackage{algorithmic}
+\usepackage{pdfpages}
 \usepackage[hyphens]{url}
 \usepackage{hyperref}
 
@@ -36,7 +37,7 @@
   linkcolor=navy,
   urlcolor=navy,
   citecolor=navy,
-  pdftitle={计算思维期末大作业 - 大规模在线社区评论流的冲突升级早期预警与审核调度},
+  pdftitle={宁夏大学《计算思维》课程结业论文 - 大规模在线社区评论流的冲突早期预警与审核调度},
   pdfauthor={12024242193 朱林立}
 }
 
@@ -63,7 +64,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \setlength{\headheight}{14pt}
-\fancyhead[L]{\footnotesize\color{slate}\sffamily 计算思维 · 期末大作业｜大规模在线社区评论流的冲突升级早期预警与审核调度}
+\fancyhead[L]{\footnotesize\color{slate}\sffamily 宁夏大学《计算思维》课程结业论文｜大规模在线社区评论流的冲突早期预警与审核调度}
 \fancyhead[R]{\footnotesize\color{slate}\sffamily 12024242193 · 朱林立}
 \fancyfoot[C]{\footnotesize\color{slate}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -99,15 +100,25 @@
 \begin{document}
 
 % ═══════════════════════════════════════════════════════════════════════
-% 封面头部与选题总览
+% 正式结业论文封面（无页码，正文从第 1 页重新起算）
+% ═══════════════════════════════════════════════════════════════════════
+\pagenumbering{roman}
+\includepdf[pages=1]{cover.pdf}
+\clearpage
+\pagenumbering{arabic}
+
+% ═══════════════════════════════════════════════════════════════════════
+% 正文首页标题与选题总览
 % ═══════════════════════════════════════════════════════════════════════
 \begin{center}
-  {\fontsize{9.5}{12}\selectfont\sffamily\bfseries\color{navy} 宁夏大学 · 《计算思维》课程期末大作业}\\[5pt]
-  {\fontsize{16.5}{22}\selectfont\sffamily\bfseries 从确定性窗口扫描到预算约束下的人机协同预警：\\大规模在线社区评论流冲突升级问题的三次重理解}\\[8pt]
+  {\fontsize{9.5}{12}\selectfont\sffamily\bfseries\color{navy} 宁夏大学 · 《计算思维》课程结业论文}\\[5pt]
+  {\fontsize{16.5}{22}\selectfont\sffamily\bfseries 大规模在线社区评论流的冲突早期预警与审核调度}\\[4pt]
+  {\fontsize{11.5}{16}\selectfont\sffamily\bfseries\color{navy} ——从确定性窗口扫描到预算约束下的人机协同预警的三次重理解}\\[8pt]
   {\normalsize\sffamily
     \textbf{姓名：}朱林立 \qquad
     \textbf{学号：}12024242193 \qquad
-    \textbf{学院 / 书院：}信息工程学院（计算机科学与技术）/ 求是书院
+    \textbf{学院：}信息工程学院 \qquad
+    \textbf{专业班级：}计算机科学与技术三班
   }\\[4pt]
   {\footnotesize\color{slate}
     配套复现代码与图表仓库：\url{https://github.com/Megalomanian/computational-thinking-final} \quad|\quad

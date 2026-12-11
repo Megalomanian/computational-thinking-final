@@ -1,8 +1,8 @@
-# 从确定性窗口扫描到预算约束下的人机协同预警：大规模在线社区评论流冲突升级问题的三次重理解
+# 大规模在线社区评论流的冲突早期预警与审核调度——从确定性窗口扫描到预算约束下的人机协同预警的三次重理解
 
-> **宁夏大学 · 《计算思维》课程期末大作业**  
-> **作者**：朱林立（信息工程学院 计算机科学与技术 / 求是书院）  
-> **正式提交版 PDF**：[`12024242193-朱林立.pdf`](./12024242193-朱林立.pdf) ｜ [`main.pdf`](./main.pdf) ｜ **LaTeX 源码**：[`main.tex`](./main.tex)  
+> **宁夏大学 · 《计算思维》课程结业论文**  
+> **作者**：朱林立（信息工程学院 · 计算机科学与技术三班）  
+> **正式提交版 PDF（含学校封面）**：[`12024242193-朱林立.pdf`](./12024242193-朱林立.pdf) ｜ [`main.pdf`](./main.pdf) ｜ **LaTeX 源码**：[`main.tex`](./main.tex)  
 > **底层三年全站实证研究仓库**：[Megalomanian/conflict-early-warning](https://github.com/Megalomanian/conflict-early-warning)
 
 ---
@@ -51,8 +51,9 @@
 
 ```text
 computational-thinking-final/
-├── main.tex                          # 期末大作业完整 XeLaTeX 源码
-├── main.pdf                          # 编译生成的完整论文 PDF
+├── cover.pdf                         # 宁夏大学《计算思维》课程结业论文正式封面
+├── main.tex                          # 结业论文完整 XeLaTeX 源码（自动嵌入封面）
+├── main.pdf                          # 编译生成的完整论文 PDF（封面 + 12 页正文）
 ├── 12024242193-朱林立.pdf             # 按课程命名规范生成的正式提交版 PDF
 ├── compile.ps1                       # Windows 一键复现求解、绘图与编译脚本
 ├── requirements.txt                  # Python 依赖（numpy, matplotlib）
