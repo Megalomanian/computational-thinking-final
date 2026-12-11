@@ -39,11 +39,6 @@
 
 ![智能方法失效边界与协议审计](./figures/fig3_q2_failure_audit.png)
 
-### 4. 第三问｜真实运行系统的双轨共存、三级熔断回退与人机权力边界
-将第一问（L0 确定性护栏与零 GPU 降级底座）与第二问（L1 异步提前预警与三分量可解释证据包）有机融合，物理阻断“AI 预测分直连自动封号”链路：
-
-![第三问双轨共存与三级回退系统架构](./figures/fig4_q3_architecture.png)
-
 ---
 
 ## 三、 仓库目录结构与一键复现
@@ -52,13 +47,13 @@
 computational-thinking-final/
 ├── cover.pdf                         # 宁夏大学《计算思维》课程结业论文正式封面
 ├── main.tex                          # 结业论文完整 XeLaTeX 源码（自动嵌入封面）
-├── main.pdf                          # 编译生成的完整论文 PDF（封面 + 12 页正文）
+├── main.pdf                          # 编译生成的完整论文 PDF
 ├── 12024242193-朱林立.pdf             # 按课程命名规范生成的正式提交版 PDF
 ├── compile.ps1                       # Windows 一键复现求解、绘图与编译脚本
 ├── requirements.txt                  # Python 依赖（numpy, matplotlib）
 ├── scripts/
 │   ├── q1_deterministic_solver.py    # 第一问：哈希词典 + 单调双端队列 + 预算约束一维 DP 精确求解器
-│   └── generate_figures.py           # 图 1 ~ 图 4 出版级中文矢量 PDF / 300-DPI PNG 生成脚本
+│   └── generate_figures.py           # 图 1 ~ 图 3 出版级中文矢量 PDF / 300-DPI PNG 生成脚本
 ├── results/
 │   └── q1_trace.json                 # 第一问 12 小时实例完整数据结构状态与 DP 追踪输出
 └── figures/                          # 生成的全部矢量 PDF 与高清 PNG 配图

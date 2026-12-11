@@ -377,14 +377,7 @@
 
 \subsection{真实系统中的组织、双轨共存与三级回退}
 
-在真实运行的线上系统中，第一问的确定性算法与第二问的智能模型并非替代关系，而是组合成\textbf{“L0 确定性护栏 + L1 智能时序预警 + L2 人工审核台”的双轨架构}（图~\ref{fig:q3_arch}）：
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.98\linewidth]{figures/fig4_q3_architecture.pdf}
-  \caption{真实运行系统的双轨共存、三级降级回退与人机职责边界架构。}
-  \label{fig:q3_arch}
-\end{figure}
+在真实运行的线上系统中，第一问的确定性算法与第二问的智能模型并非替代关系，而是组合成\textbf{“L0 确定性护栏 + L1 智能时序预警 + L2 人工审核台”的双轨架构}：
 
 \begin{itemize}[leftmargin=1.8em,itemsep=1.5pt,topsep=2pt]
   \item \textbf{双轨日常共存：}L0 快路径运行第一问的确定性方法，负责毫秒级明确违禁词/刷屏硬规则拦截，并用无 GPU 依赖的单调队列与计数器强制执行 24h 冷却锁和每日工单上限；L1 慢路径每小时聚合特征运行 CNN-BiLSTM，输出未来 24h 升级概率，同时附带该小时 \textbf{Top-5 高分评论原文及攻击/愤怒/分歧三分量占比}作为证据包推送至 L2 人工审核台。
