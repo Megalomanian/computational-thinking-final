@@ -1,0 +1,483 @@
+{
+  "parameters": {
+    "tau": 0.6,
+    "L": 3,
+    "d": 2,
+    "H": 3,
+    "C": 3,
+    "K": 2,
+    "rho_toy": 0.5
+  },
+  "scoring": [
+    {
+      "t": 1,
+      "n_t": 4,
+      "comment_scores": [
+        0.0,
+        0.0,
+        0.15,
+        0.0
+      ],
+      "top_m_scores": [
+        0.15,
+        0.0
+      ],
+      "bar_s": 0.075
+    },
+    {
+      "t": 2,
+      "n_t": 4,
+      "comment_scores": [
+        1.0,
+        0.6,
+        0.0,
+        0.0
+      ],
+      "top_m_scores": [
+        1.0,
+        0.6
+      ],
+      "bar_s": 0.8
+    },
+    {
+      "t": 3,
+      "n_t": 4,
+      "comment_scores": [
+        0.0,
+        0.0,
+        0.15,
+        0.0
+      ],
+      "top_m_scores": [
+        0.15,
+        0.0
+      ],
+      "bar_s": 0.075
+    },
+    {
+      "t": 4,
+      "n_t": 4,
+      "comment_scores": [
+        0.35,
+        0.4,
+        0.0,
+        0.0
+      ],
+      "top_m_scores": [
+        0.4,
+        0.35
+      ],
+      "bar_s": 0.375
+    },
+    {
+      "t": 5,
+      "n_t": 4,
+      "comment_scores": [
+        0.95,
+        0.75,
+        0.45,
+        0.0
+      ],
+      "top_m_scores": [
+        0.95,
+        0.75
+      ],
+      "bar_s": 0.85
+    },
+    {
+      "t": 6,
+      "n_t": 4,
+      "comment_scores": [
+        1.0,
+        0.75,
+        0.95,
+        0.0
+      ],
+      "top_m_scores": [
+        1.0,
+        0.95
+      ],
+      "bar_s": 0.975
+    },
+    {
+      "t": 7,
+      "n_t": 4,
+      "comment_scores": [
+        0.75,
+        0.7,
+        0.3,
+        0.0
+      ],
+      "top_m_scores": [
+        0.75,
+        0.7
+      ],
+      "bar_s": 0.725
+    },
+    {
+      "t": 8,
+      "n_t": 4,
+      "comment_scores": [
+        0.0,
+        0.0,
+        0.15,
+        0.0
+      ],
+      "top_m_scores": [
+        0.15,
+        0.0
+      ],
+      "bar_s": 0.075
+    },
+    {
+      "t": 9,
+      "n_t": 4,
+      "comment_scores": [
+        0.9,
+        0.9,
+        0.2,
+        0.0
+      ],
+      "top_m_scores": [
+        0.9,
+        0.9
+      ],
+      "bar_s": 0.9
+    },
+    {
+      "t": 10,
+      "n_t": 4,
+      "comment_scores": [
+        0.8,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "top_m_scores": [
+        1.0,
+        1.0
+      ],
+      "bar_s": 1.0
+    },
+    {
+      "t": 11,
+      "n_t": 4,
+      "comment_scores": [
+        0.0,
+        0.15,
+        0.0,
+        0.0
+      ],
+      "top_m_scores": [
+        0.15,
+        0.0
+      ],
+      "bar_s": 0.075
+    },
+    {
+      "t": 12,
+      "n_t": 4,
+      "comment_scores": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "top_m_scores": [
+        0.0,
+        0.0
+      ],
+      "bar_s": 0.0
+    }
+  ],
+  "stage1_trace": [
+    {
+      "t": 1,
+      "bar_s": 0.075,
+      "deque_indices_1based": [
+        1
+      ],
+      "win_max": 0.075,
+      "win_mean": 0.075,
+      "b_t": 0,
+      "u_t": 0,
+      "z_t": 0,
+      "o_t": 0,
+      "online_alarm": 0
+    },
+    {
+      "t": 2,
+      "bar_s": 0.8,
+      "deque_indices_1based": [
+        2
+      ],
+      "win_max": 0.8,
+      "win_mean": 0.4375,
+      "b_t": 1,
+      "u_t": 1,
+      "z_t": 0,
+      "o_t": 0,
+      "online_alarm": 1
+    },
+    {
+      "t": 3,
+      "bar_s": 0.075,
+      "deque_indices_1based": [
+        2,
+        3
+      ],
+      "win_max": 0.8,
+      "win_mean": 0.3167,
+      "b_t": 0,
+      "u_t": 0,
+      "z_t": 0,
+      "o_t": 0,
+      "online_alarm": 0
+    },
+    {
+      "t": 4,
+      "bar_s": 0.375,
+      "deque_indices_1based": [
+        2,
+        4
+      ],
+      "win_max": 0.8,
+      "win_mean": 0.4167,
+      "b_t": 0,
+      "u_t": 0,
+      "z_t": 0,
+      "o_t": 0,
+      "online_alarm": 0
+    },
+    {
+      "t": 5,
+      "bar_s": 0.85,
+      "deque_indices_1based": [
+        5
+      ],
+      "win_max": 0.85,
+      "win_mean": 0.4333,
+      "b_t": 1,
+      "u_t": 1,
+      "z_t": 0,
+      "o_t": 0,
+      "online_alarm": 1
+    },
+    {
+      "t": 6,
+      "bar_s": 0.975,
+      "deque_indices_1based": [
+        6
+      ],
+      "win_max": 0.975,
+      "win_mean": 0.7333,
+      "b_t": 1,
+      "u_t": 2,
+      "z_t": 1,
+      "o_t": 1,
+      "online_alarm": 0
+    },
+    {
+      "t": 7,
+      "bar_s": 0.725,
+      "deque_indices_1based": [
+        6,
+        7
+      ],
+      "win_max": 0.975,
+      "win_mean": 0.85,
+      "b_t": 1,
+      "u_t": 3,
+      "z_t": 1,
+      "o_t": 0,
+      "online_alarm": 0
+    },
+    {
+      "t": 8,
+      "bar_s": 0.075,
+      "deque_indices_1based": [
+        6,
+        7,
+        8
+      ],
+      "win_max": 0.975,
+      "win_mean": 0.5917,
+      "b_t": 0,
+      "u_t": 0,
+      "z_t": 0,
+      "o_t": 0,
+      "online_alarm": 0
+    },
+    {
+      "t": 9,
+      "bar_s": 0.9,
+      "deque_indices_1based": [
+        9
+      ],
+      "win_max": 0.9,
+      "win_mean": 0.5667,
+      "b_t": 1,
+      "u_t": 1,
+      "z_t": 0,
+      "o_t": 0,
+      "online_alarm": 1
+    },
+    {
+      "t": 10,
+      "bar_s": 1.0,
+      "deque_indices_1based": [
+        10
+      ],
+      "win_max": 1.0,
+      "win_mean": 0.6583,
+      "b_t": 1,
+      "u_t": 2,
+      "z_t": 1,
+      "o_t": 1,
+      "online_alarm": 0
+    },
+    {
+      "t": 11,
+      "bar_s": 0.075,
+      "deque_indices_1based": [
+        10,
+        11
+      ],
+      "win_max": 1.0,
+      "win_mean": 0.6583,
+      "b_t": 0,
+      "u_t": 0,
+      "z_t": 0,
+      "o_t": 0,
+      "online_alarm": 0
+    },
+    {
+      "t": 12,
+      "bar_s": 0.0,
+      "deque_indices_1based": [
+        10,
+        11,
+        12
+      ],
+      "win_max": 1.0,
+      "win_mean": 0.3583,
+      "b_t": 0,
+      "u_t": 0,
+      "z_t": 0,
+      "o_t": 0,
+      "online_alarm": 0
+    }
+  ],
+  "stage2_dp": {
+    "T": 12,
+    "H": 3,
+    "C": 3,
+    "K": 2,
+    "alpha": 0.1,
+    "onsets": [
+      6,
+      10
+    ],
+    "g": [
+      0,
+      0,
+      1.2,
+      1.1,
+      1.0,
+      0,
+      1.2,
+      1.1,
+      1.0,
+      0,
+      0,
+      0
+    ],
+    "covered_by_t": {
+      "3": [
+        6
+      ],
+      "4": [
+        6
+      ],
+      "5": [
+        6
+      ],
+      "7": [
+        10
+      ],
+      "8": [
+        10
+      ],
+      "9": [
+        10
+      ]
+    },
+    "dp_table": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.2,
+        1.2
+      ],
+      [
+        0.0,
+        1.2,
+        1.2
+      ],
+      [
+        0.0,
+        1.2,
+        1.2
+      ],
+      [
+        0.0,
+        1.2,
+        1.2
+      ],
+      [
+        0.0,
+        1.2,
+        2.4
+      ],
+      [
+        0.0,
+        1.2,
+        2.4
+      ],
+      [
+        0.0,
+        1.2,
+        2.4
+      ],
+      [
+        0.0,
+        1.2,
+        2.4
+      ],
+      [
+        0.0,
+        1.2,
+        2.4
+      ],
+      [
+        0.0,
+        1.2,
+        2.4
+      ]
+    ],
+    "optimal_alarms": [
+      3,
+      7
+    ],
+    "optimal_value": 2.4
+  }
+}
