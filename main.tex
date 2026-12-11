@@ -28,8 +28,6 @@
 \definecolor{slate}{HTML}{4A5568}
 \definecolor{boxbg}{HTML}{F4F7FB}
 \definecolor{boxborder}{HTML}{143B6D}
-\definecolor{warnbg}{HTML}{FEF9E7}
-\definecolor{warnborder}{HTML}{D68910}
 
 % ═══ 超链接与页面风格 ═══
 \hypersetup{
@@ -43,9 +41,9 @@
 
 \Urlmuskip=0mu plus 1mu
 \setlength{\parindent}{2em}
-\setlength{\parskip}{3.5pt}
+\setlength{\parskip}{2.4pt}
 \setlength{\emergencystretch}{3em}
-\renewcommand{\baselinestretch}{1.24}
+\renewcommand{\baselinestretch}{1.20}
 
 % 算法中文重命名
 \floatname{algorithm}{算法}
@@ -56,9 +54,9 @@
 \titleformat{\section}{\large\bfseries\sffamily\color{navy}}{\thesection}{0.6em}{}[\vspace{2pt}{\color{navy}\titlerule[0.7pt]}]
 \titleformat{\subsection}{\normalsize\bfseries\sffamily\color{navy}}{\thesubsection}{0.5em}{}
 \titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.4em}{}
-\titlespacing*{\section}{0pt}{12pt}{6pt}
-\titlespacing*{\subsection}{0pt}{8pt}{3pt}
-\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2.5pt}
+\titlespacing*{\subsubsection}{0pt}{4pt}{1.5pt}
 
 % 页眉页脚
 \pagestyle{fancy}
@@ -69,7 +67,7 @@
 \fancyfoot[C]{\footnotesize\color{slate}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
-% 轻量高亮提示框（零第三方复杂依赖）
+% 定理/命题框
 \newcommand{\keybox}[2]{%
   \par\medskip\noindent
   \fcolorbox{boxborder}{boxbg}{%
@@ -82,20 +80,7 @@
   }\par\medskip
 }
 
-\newcommand{\warnbox}[2]{%
-  \par\medskip\noindent
-  \fcolorbox{warnborder}{warnbg}{%
-    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
-      \vspace{2pt}
-      {\noindent\sffamily\bfseries\color{amber} #1}\par\vspace{2pt}
-      \noindent\small #2
-      \vspace{2pt}
-    \end{minipage}%
-  }\par\medskip
-}
-
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\newcolumntype{C}{>{\centering\arraybackslash}X}
 
 \begin{document}
 
@@ -108,49 +93,43 @@
 \pagenumbering{arabic}
 
 % ═══════════════════════════════════════════════════════════════════════
-% 正文首页标题与选题总览
+% 正文首页标题与选题说明
 % ═══════════════════════════════════════════════════════════════════════
 \begin{center}
-  {\fontsize{9.5}{12}\selectfont\sffamily\bfseries\color{navy} 宁夏大学 · 《计算思维》课程结业论文}\\[5pt]
-  {\fontsize{16.5}{22}\selectfont\sffamily\bfseries 大规模在线社区评论流的冲突早期预警与审核调度}\\[4pt]
-  {\fontsize{11.5}{16}\selectfont\sffamily\bfseries\color{navy} ——从确定性窗口扫描到预算约束下的人机协同预警的三次重理解}\\[8pt]
+  {\fontsize{15.5}{21}\selectfont\sffamily\bfseries 大规模在线社区评论流的冲突早期预警与审核调度}\\[7pt]
   {\normalsize\sffamily
     \textbf{姓名：}朱林立 \qquad
     \textbf{学号：}12024242193 \qquad
     \textbf{学院：}信息工程学院 \qquad
     \textbf{专业班级：}计算机科学与技术三班
-  }\\[4pt]
-  {\footnotesize\color{slate}
-    配套复现代码与图表仓库：\url{https://github.com/Megalomanian/computational-thinking-final} \quad|\quad
-    底层实证研究仓库：\url{https://github.com/Megalomanian/conflict-early-warning}
   }
 \end{center}
 \vspace{2pt}
-{\color{navy}\hrule height 1.0pt}
+{\color{navy}\hrule height 0.9pt}
 \vspace{6pt}
 
-\noindent\textbf{【选题背景与自主选择理由】}
-在大型在线技术社区与社交媒体中，攻击、愤怒与立场撕裂分散在海量单条评论与回复树中。一次局部摩擦往往在数小时内演变为席卷全站的持续性骂战或群体极化，而传统审核多停留在“违规发生后的单帖事后清理”。本文选择\textbf{“大规模在线社区评论流的冲突升级早期预警与审核调度”}作为贯穿全文的共同母题，理由有三：
+\noindent\textbf{【选题说明与理由】}
+在线技术社区与社交媒体中的言语攻击、负面情绪与观点对立分散在大量评论与回复链中，局部争执常在短时间内演变为持续性冲突，而传统内容审核多局限于违规发生后的单帖清理。本文围绕\textbf{“大规模在线社区评论流的冲突早期预警与审核调度”}依次完成三问，选择该问题的理由如下：
 \begin{enumerate}[leftmargin=2em,itemsep=1pt,topsep=2pt]
-  \item \textbf{层次递进自然：}该问题既能抽象为具有严密最优子结构的离散滑动窗口与预算调度算法（第一问），又直面千万级无标签非平稳自然语言流的预测挑战（第二问），最终还触及平台治理中“效率与言论公平、机器预测与人类终审”的核心制度边界（第三问）。
-  \item \textbf{真实数据与对照支撑：}依托作者本人围绕 OpenIndex Hacker News 连续三年（2020--2022 年）全站 \textbf{10,573,046 条评论、26,304 个小时箱}开展的实证研究积累，第一问的确定性规则基线与第二问的深度学习方法能够在\textbf{完全相同的 3,191 个时间留出窗口与 38 个冲突事件}上作严格同指标对照，避免纸面空谈。
-  \item \textbf{跨场景工程同构性：}该范式可与作者亲历的\textbf{政务护网安全告警研判}及\textbf{商用车队出险风险风控}直接互证，展现计算思维跨领域迁移的通用价值。
+  \item \textbf{问题结构清晰：}既可抽象为确定性的滑动窗口检测与预算调度算法（第一问），又可放回无标签、高噪声的真实文本流中用表示学习与时序模型求解（第二问），还能进一步延伸到真实平台运行中的人机权责划分与回退机制（第三问）。
+  \item \textbf{具备真实数据对照：}基于本人对 OpenIndex Hacker News 连续三年（2020--2022 年）全站 \textbf{10,573,046 条评论、26,304 个小时箱}的实验数据积累，第一问的确定性规则与第二问的神经网络模型可以在\textbf{相同的 3,191 个时间留出窗口和 38 个冲突事件}上进行同指标对比。
+  \item \textbf{便于跨场景迁移：}该问题的求解框架能够与本人在政务护网渗透测试、商用车队事故赔付预测中的实际工程经验相互印证。
 \end{enumerate}
 
 \begin{table}[htbp]
   \centering
-  \caption{同一真实问题在三个递进阶段中的问题重理解与方法演进总览}
+  \caption{同一问题在三个递进阶段中的建模视角与核心方法}
   \label{tab:overview}
   \footnotesize
   \begin{tabularx}{\linewidth}{l l Y Y}
     \toprule
-    \textbf{阶段} & \textbf{核心追问} & \textbf{对问题的重理解（建模范式）} & \textbf{核心工具与评价锚点} \\
+    \textbf{阶段} & \textbf{核心要求} & \textbf{对问题的重理解} & \textbf{主要方法与工具} \\
     \midrule
-    \textbf{第一问} & 让它可计算 & 静态词表映射下的离散时间序列持续越阈检测与固定配额最优报警点规划 & 哈希查表 + 单调双端队列 $O(T)$ + 冷却约束一维动态规划 $O(T\cdot K)$ \\
+    \textbf{第一问} & 让它可计算 & 固定词表映射下的离散序列持续越阈检测与固定预算最优报警规划 & 哈希查表 + 单调双端队列 $O(T)$ + 冷却约束一维动态规划 $O(T\cdot K)$ \\
     \addlinespace[3pt]
-    \textbf{第二问} & 让它可智能 & 千万级无冲突标签、非平稳噪声流上的跨语料语义迁移与因果时序事件概率估计 & 预训练三分量编码 + 仅训练窗 ECDF 与 Top-15\% 尾部聚合 + CNN-BiLSTM \\
+    \textbf{第二问} & 让它可智能 & 千万级无标签、非平稳评论流上的跨语料语义迁移与时序事件概率估计 & 预训练三分量特征 + 训练窗 ECDF 与 Top-15\% 尾部聚合 + CNN-BiLSTM \\
     \addlinespace[3pt]
-    \textbf{第三问} & 重新定义它 & 审核员有限注意力预算约束下的人机协同分流系统（机器仅享排序权，人类保留裁决权） & L0 确定性护栏 + L1 智能预警双轨共存、三级熔断回退机制与非对称取舍规则 \\
+    \textbf{第三问} & 重新定义它 & 有限人工审核预算下的风险分流系统（机器负责排序预警，人工保留裁决权） & L0 确定性规则 + L1 时序模型双轨共存、三级降级回退与多目标取舍规则 \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -158,91 +137,81 @@
 % ═══════════════════════════════════════════════════════════════════════
 % 第一问（30 分）｜让它可计算
 % ═══════════════════════════════════════════════════════════════════════
-\section{第一问（30 分）｜让它可计算：确定性词典计分与预算约束最优调度}
+\section{第一问（30 分）｜让它可计算}
 
-在第一问中，我们将复杂的社区冲突预警问题通过\textbf{抽象（Abstraction）}与\textbf{形式化规约（Reduction）}，收敛为一个完全确定、无随机性、可精确求解并可严格证明复杂度的离散算法问题。
+本节将社区评论冲突预警问题收敛为一个确定、无随机性、可精确求解的离散算法问题。
 
-\subsection{形式化问题定义：输入、输出、约束与目标}
+\subsection{形式化定义：输入、输出、约束与目标}
 
-\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=3pt]
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
   \item \textbf{输入（Input）：}
   \begin{enumerate}[label=(\arabic*),leftmargin=1.6em,itemsep=1pt]
-    \item 离散等宽时间轴 $t \in \{1, 2, \dots, T\}$（以 1 小时为一个时间箱），第 $t$ 箱内包含 $n_t$ 条已分词的评论多重集 $\mathcal{B}_t = \{x_{t,1}, \dots, x_{t,n_t}\}$，其中每条评论 $x_{t,i} = (w_1, \dots, w_{\ell_{t,i}})$ 为有限词表 $\mathcal{V}$ 上的词元序列；
-    \item 静态冲突词典权重映射 $W: \mathcal{V} \to [0, 1]$（未收录词权重为 $0$），高分尾部聚合比例 $\rho \in (0, 1]$；
-    \item 滑动监测窗口长度 $L \in \mathbb{Z}^+$，风险阈值 $\tau \in (0, 1)$，持续高冲突确认跨度 $d \in \mathbb{Z}^+$（连续 $d$ 个时间箱得分 $\ge \tau$ 方确认为一次真实持续事件，以滤除孤立单箱噪声）；
-    \item 预警有效前瞻窗口跨度 $H \in \mathbb{Z}^+$、报警触发后的强制冷却期 $C \in \mathbb{Z}^+$（满足 $C \ge H$），以及全周期人工审核最大响应次数预算 $K \in \mathbb{Z}^+$。
+    \item 离散等宽时间轴 $t \in \{1, 2, \dots, T\}$（步长 1 小时），第 $t$ 箱包含 $n_t$ 条已分词评论 $\mathcal{B}_t = \{x_{t,1}, \dots, x_{t,n_t}\}$，每条评论为有限词表 $\mathcal{V}$ 上的词元序列；
+    \item 静态冲突词典权重映射 $W: \mathcal{V} \to [0, 1]$（未命中词权重为 $0$），高分尾部比例 $\rho \in (0, 1]$；
+    \item 滑动窗口长度 $L \in \mathbb{Z}^+$，风险阈值 $\tau \in (0, 1)$，持续确认跨度 $d \in \mathbb{Z}^+$（连续 $d$ 箱得分 $\ge \tau$ 确认为一次持续冲突事件，用于滤除孤立单小时波动）；
+    \item 预警前瞻窗口跨度 $H \in \mathbb{Z}^+$、报警冷却期 $C \in \mathbb{Z}^+$（满足 $C \ge H$）及总报警次数预算 $K \in \mathbb{Z}^+$。
   \end{enumerate}
 
   \item \textbf{输出（Output）：}
   \begin{enumerate}[label=(\arabic*),leftmargin=1.6em,itemsep=1pt]
-    \item \textbf{阶段一（在线流式状态输出）：}每个时间箱的确定性风险分 $\bar{s}_t$、长度为 $L$ 的滑动窗口极值 $M_t = \max_{j \in [\max(1,t-L+1), t]} \bar{s}_j$，以及全部确认持续高冲突事件的起始时刻集合 $\mathcal{O} = \{e_1, e_2, \dots, e_m\}$；
-    \item \textbf{阶段二（预算约束最优调度输出）：}在完整给定序列下，满足预算与冷却约束的全局最优报警决策时刻集合 $A^* = \{a_1^*, a_2^*, \dots, a_k^*\} \subseteq \{1, \dots, T\}$（$k \le K$，在第 $a_j^*$ 箱结束即物理时刻 $t_{\text{alarm}} = a_j^* + 1$ 发出预警）。
+    \item \textbf{阶段一（在线检测输出）：}各时间箱风险分 $\bar{s}_t$、滑动窗口极值 $M_t = \max_{j \in [\max(1,t-L+1), t]} \bar{s}_j$，以及确认持续事件起始时刻集合 $\mathcal{O} = \{e_1, \dots, e_m\}$；
+    \item \textbf{阶段二（预算调度输出）：}满足预算与冷却约束的最优报警决策时刻集合 $A^* = \{a_1^*, \dots, a_k^*\} \subseteq \{1, \dots, T\}$（$k \le K$，在第 $a_j^*$ 箱结束即物理时刻 $t_{\text{alarm}} = a_j^* + 1$ 发出报警）。
   \end{enumerate}
 
   \item \textbf{约束（Constraints）：}
-  \begin{enumerate}[label=(\arabic*),leftmargin=1.6em,itemsep=1pt]
-    \item \textbf{预算上限约束：}总报警次数 $|A^*| = k \le K$；
-    \item \textbf{冷却隔离约束：}任意相邻两次报警满足 $a_{j+1}^* - a_j^* \ge C$（避免对同一轮舆情重复派单轰炸审核员）；
-    \item \textbf{有效覆盖因果约束：}在时刻 $a$ 决策发出的报警（物理时刻 $a+1$），仅能有效预警落入未来窗口 $(a, \min(T, a+H)]$ 内的确认事件起始 $e \in \mathcal{O}$。
-  \end{enumerate}
+  (1) 报警次数 $|A^*| \le K$；(2) 相邻报警间隔 $a_{j+1}^* - a_j^* \ge C$（避免对同一事件重复派单）；(3) 时刻 $a$ 的报警仅覆盖未来区间 $(a, \min(T, a+H)]$ 内的确认事件起始 $e \in \mathcal{O}$。
 
-  \item \textbf{优化目标（Objective）：}
-  定义单次决策时刻 $t$ 的局部预警效用为命中的未来事件数与物理提前量加权和（其中 $\alpha \in (0, \frac{1}{H})$ 为次级提前量奖励系数，确保“多命中事件”严格优先于“单事件拉长提前量”）：
+  \item \textbf{目标（Objective）：}
+  定义时刻 $t$ 报警的局部预警效用为命中事件数与提前时间奖励之和（取 $\alpha \in (0, \frac{1}{H})$，保证优先多命中事件，其次最大化提前量）：
   \begin{equation}
-    g(t) = \sum_{e \in \mathcal{O} \cap (t,\, t+H]} \Big(1 + \alpha \cdot \big(e - (t + 1)\big)\Big).
+    g(t) = \sum_{e \in \mathcal{O} \cap (t,\, t+H]} \Big(1 + \alpha \cdot \big(e - (t + 1)\big)\Big), \qquad
+    \max_{A \subseteq \{1,\dots,T\}} \sum_{a \in A} g(a) \ \ \text{s.t.}\ |A| \le K,\ a_{j+1} - a_j \ge C.
     \label{eq:q1_gain}
-  \end{equation}
-  目标是求解最大化累计有效预警效用的合法报警集合 $A^*$：
-  \begin{equation}
-    \max_{A \subseteq \{1,\dots,T\}} \sum_{a \in A} g(a) \qquad \text{s.t.} \quad |A| \le K,\ \ a_{j+1} - a_j \ge C\ (\forall j).
-    \label{eq:q1_obj}
   \end{equation}
 \end{itemize}
 
-\subsection{暂时舍弃的现实因素及其理由}
+\subsection{暂时舍弃的现实因素}
 
-为了让问题收敛至精确可解的确定性空间，本阶段显式舍弃了四类现实复杂性：
-\begin{enumerate}[leftmargin=2em,itemsep=2pt,topsep=2pt]
-  \item \textbf{语境依赖、反讽修辞与回复交互拓扑：}假设词元权重可线性叠加且含义固定，暂时忽略反语（如 \texttt{"oh brilliant genius move"} 字面无脏字但极尽嘲讽）、圈层隐喻，以及“回帖完全背离父帖观点”的立场对抗。
-  \item \textbf{评论流量密度的剧烈波动与小样本方差：}假设每个时间箱的评论样本量足以稳定代表当前社区状态，忽略凌晨低谷期仅因 1--2 条极端评论就拉高整箱得分的抽样噪声。
-  \item \textbf{语言演化与分布非平稳性（概念漂移）：}假设静态词典 $W$ 与固定阈值 $\tau$ 在整个观测期内恒定有效，暂不考虑新热词涌现或社区整体冲突基率的跨季节漂移。
-  \item \textbf{在线决策对未来序列的不可知性（Oracle 假设）：}阶段一的在线阈值触发只能做到“当前箱越线才报警”；而阶段二动态规划虽能精准算出“提前几小时报警最优”，但它依赖已知整条序列 $\bar{s}_{1:T}$ 的离线全知视角，舍弃了真实在线推理时未来区间 $(t, t+H]$ 尚未发生的现实不确定性。
+为保证问题确定可解，本问暂时舍弃了四类现实因素：
+\begin{enumerate}[leftmargin=2em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{上下文语境与反讽表达：}假设词义固定且线性可加，忽略不含显式负面词的反语嘲讽以及父子回复之间的观点对立。
+  \item \textbf{评论量波动带来的抽样噪声：}假设各时间箱评论数量充足且稳定，忽略低活跃时段因少数极端评论导致整箱均值失真的情况。
+  \item \textbf{词汇与分布随时间的漂移：}假设静态词表 $W$ 和阈值 $\tau$ 长期有效，不考虑社区新词演化和不同时期冲突基准率的变化。
+  \item \textbf{在线预测时未来信息的缺失：}阶段一在线规则只能“越线后触发”；阶段二动态规划虽能求出提前报警的最优时刻，但前提是已知完整序列 $\bar{s}_{1:T}$，暂未考虑实时运行中未来 $(t, t+H]$ 尚未发生的限制。
 \end{enumerate}
 
-\subsection{具体算法设计：单调队列在线扫描与冷却约束动态规划}
+\subsection{具体算法与最优子结构性质}
 
-我们设计一套双阶段精确算法（算法~\ref{alg:q1}）。阶段一利用哈希词典、前缀和与\textbf{单调递减双端队列（Monotonic Deque）}，在单次扫描中完成箱级聚合、滑动极值维护与持续高值事件确认；阶段二利用冷却期性质通过一维动态规划求全局最优报警调度。
+算法~\ref{alg:q1} 分为两个阶段：阶段一用哈希查表和\textbf{单调递减双端队列}在线维护窗口极值并识别持续事件；阶段二用一维动态规划求解最优报警集合。
 
-\keybox{命题 1（最优子结构与无重复计分保证）}{%
-  当强制冷却期满足 $C \ge H$ 时，任意合法报警序列 $1 \le a_1 < a_2 < \dots < a_k \le T$（满足 $a_{j+1} - a_j \ge C$）对应的有效覆盖区间集合 $\{(a_j, a_j + H]\}_{j=1}^k$ \textbf{两两严格不交}。\\
-  \textbf{证明：}对任意 $j$，由 $a_{j+1} \ge a_j + C \ge a_j + H$ 可知，后一次报警覆盖区间的左开起点满足 $a_{j+1} + 1 \ge a_j + H + 1 > a_j + H$，故 $(a_j, a_j+H] \cap (a_{j+1}, a_{j+1}+H] = \emptyset$。因此任意确认事件 $e \in \mathcal{O}$ 至多被一次合法报警覆盖，目标函数 $\sum_{a \in A} g(a)$ 无跨步交叉项，严格满足无后效性与 Bellman 最优子结构。$\square$
+\keybox{命题 1（覆盖区间无交与最优子结构）}{%
+  当冷却期 $C \ge H$ 时，任意合法报警序列 $1 \le a_1 < a_2 < \dots < a_k \le T$（$a_{j+1} - a_j \ge C$）的有效覆盖区间 $\{(a_j, a_j + H]\}_{j=1}^k$ 两两互不相交。\\
+  \textbf{证明：}由 $a_{j+1} \ge a_j + C \ge a_j + H$ 得 $a_{j+1} + 1 > a_j + H$，因此 $(a_j, a_j+H] \cap (a_{j+1}, a_{j+1}+H] = \emptyset$。每个事件 $e \in \mathcal{O}$ 至多被计分一次，总收益可按时间顺序无后效累加，满足动态规划最优子结构。$\square$
 }
 
 \begin{algorithm}[htbp]
-  \caption{确定性词典计分、单调队列滑动检测与预算约束最优调度（Two-Stage Deterministic Solver）}
+  \caption{确定性词典计分、单调队列滑动检测与预算约束动态规划调度}
   \label{alg:q1}
   \small
   \begin{algorithmic}[1]
     \REQUIRE 评论流 $\{\mathcal{B}_t\}_{t=1}^T$，词典 $W$，尾部比例 $\rho$，阈值 $\tau$，窗口 $L$，确认跨度 $d$，前瞻期 $H$，冷却期 $C\ (\ge H)$，预算 $K$
-    \ENSURE 确认事件起始集 $\mathcal{O}$，窗口极值序列 $M_{1:T}$，全局最优报警集 $A^*$
-    \STATE \textbf{// 阶段一：哈希词典尾部计分与单调队列在线扫描 — 时间 $O(N_{\text{tok}} + T)$}
-    \STATE 初始化双端队列 $Q \leftarrow \varnothing$，前缀和 $P_0 \leftarrow 0$，连续越阈计数 $u \leftarrow 0$，持续态 $z_{\text{prev}} \leftarrow 0$，事件集 $\mathcal{O} \leftarrow \varnothing$
+    \ENSURE 确认事件起始集 $\mathcal{O}$，窗口极值序列 $M_{1:T}$，最优报警集 $A^*$
+    \STATE 初始化双端队列 $Q \leftarrow \varnothing$，前缀和 $P_0 \leftarrow 0$，连续越阈计数 $u \leftarrow 0$，持续态 $z_{\text{prev}} \leftarrow 0$，$\mathcal{O} \leftarrow \varnothing$
     \FOR{$t = 1$ \TO $T$}
       \FOR{每条评论 $x_{t,i} \in \mathcal{B}_t$}
-        \STATE $s_{t,i} \leftarrow \min\!\big(1.0,\ \sum_{w \in x_{t,i}} W(w)\big)$ \hfill // 词元哈希查表 $O(|x_{t,i}|)$
+        \STATE $s_{t,i} \leftarrow \min\!\big(1.0,\ \sum_{w \in x_{t,i}} W(w)\big)$ \hfill // 哈希词典查表 $O(|x_{t,i}|)$
       \ENDFOR
-      \STATE 将 $\{s_{t,i}\}_{i=1}^{n_t}$ 降序排列（或用快速选择 \texttt{nth\_element}），取前 $m_t = \lceil \rho n_t \rceil$ 项均值赋给 $\bar{s}_t$
-      \STATE \textbf{while} $Q \neq \varnothing$ \textbf{and} $Q.\text{front}() \le t - L$ \textbf{do} $Q.\text{pop\_front}()$ \hfill // 淘汰滑出窗口左界的过期下标
-      \STATE \textbf{while} $Q \neq \varnothing$ \textbf{and} $\bar{s}_{Q.\text{back}()} \le \bar{s}_t$ \textbf{do} $Q.\text{pop\_back}()$ \hfill // 维护队列对应分值严格单调递减
+      \STATE 用快速选择 \texttt{nth\_element} 取箱内前 $m_t = \lceil \rho n_t \rceil$ 个高分均值赋给 $\bar{s}_t$
+      \STATE \textbf{while} $Q \neq \varnothing$ \textbf{and} $Q.\text{front}() \le t - L$ \textbf{do} $Q.\text{pop\_front}()$
+      \STATE \textbf{while} $Q \neq \varnothing$ \textbf{and} $\bar{s}_{Q.\text{back}()} \le \bar{s}_t$ \textbf{do} $Q.\text{pop\_back}()$
       \STATE $Q.\text{push\_back}(t)$；\quad $M_t \leftarrow \bar{s}_{Q.\text{front}()}$；\quad $P_t \leftarrow P_{t-1} + \bar{s}_t$
       \STATE $b_t \leftarrow \mathbb{I}[\bar{s}_t \ge \tau]$；\quad $u \leftarrow (u + 1)\cdot b_t$；\quad $z_t \leftarrow \mathbb{I}[u \ge d]$
       \IF{$z_t = 1$ \textbf{and} $z_{\text{prev}} = 0$}
-        \STATE $\mathcal{O} \leftarrow \mathcal{O} \cup \{t\}$ \hfill // 首次进入连续 $d$ 箱高值态，确认为新事件起始 $o_t = 1$
+        \STATE $\mathcal{O} \leftarrow \mathcal{O} \cup \{t\}$
       \ENDIF
       \STATE $z_{\text{prev}} \leftarrow z_t$
     \ENDFOR
-    \STATE \textbf{// 阶段二：冷却期与预算约束下的一维动态规划 — 时间 $O(T \cdot K)$}
-    \STATE 按式~\eqref{eq:q1_gain} 预计算各时刻局部预警效用 $g(1\dots T)$；初始化 $DP[0\dots T][0\dots K] \leftarrow 0$，$\text{Take}[1\dots T][1\dots K] \leftarrow \text{False}$
+    \STATE 按式~\eqref{eq:q1_gain} 计算 $g(1\dots T)$；初始化 $DP[0\dots T][0\dots K] \leftarrow 0$，$\text{Take}[1\dots T][1\dots K] \leftarrow \text{False}$
     \FOR{$t = 1$ \TO $T$}
       \FOR{$k = 1$ \TO $K$}
         \STATE $v_{\text{skip}} \leftarrow DP[t-1][k]$；\quad $v_{\text{fire}} \leftarrow DP[\max(0, t-C)][k-1] + g(t)$
@@ -253,38 +222,36 @@
         \ENDIF
       \ENDFOR
     \ENDFOR
-    \STATE 自 $(t, k) = (T, K)$ 逆向回溯：若 $\text{Take}[t][k]$ 为真则将 $t$ 加入 $A^*$ 并跳至 $(\max(0, t-C), k-1)$，否则跳至 $(t-1, k)$
-    \RETURN $\mathcal{O},\ M_{1:T},\ A^*$（按升序输出）
+    \STATE 从 $(T, K)$ 逆向回溯 $\text{Take}$ 表得到升序报警集合 $A^*$
+    \RETURN $\mathcal{O},\ M_{1:T},\ A^*$
   \end{algorithmic}
 \end{algorithm}
 
-\subsection{小规模实例上的完整执行过程（Trace）}
+\subsection{小规模实例执行过程}
 
-为直观展示算法执行细节，构造一个 $T = 12$ 小时、每箱 $n_t = 4$ 条评论的微型社区评论流实例（完整语料与复现实验见仓库 \path{scripts/q1_deterministic_solver.py}）。设定参数：尾部比例 $\rho = 0.50$（取箱内前 2 条高分评论均值），阈值 $\tau = 0.60$，滑动窗口 $L = 3$，持续确认跨度 $d = 2$，前瞻跨度 $H = 3$，冷却期 $C = 3$，总预算 $K = 2$，提前量系数 $\alpha = 0.10$。
-
-该实例包含四种典型情境：\textbf{(1)} 日常平稳讨论（$t=1,3,8,11,12$）；\textbf{(2)} \textbf{单小时孤立噪声尖峰}（$t=2$，个别刷屏攻击使 $\bar{s}_2=0.800 \ge \tau$，但 $t=3$ 立即平息）；\textbf{(3)} \textbf{含反讽的潜伏升温期}（$t=4$，出现反讽句 \texttt{"oh brilliant genius move"}，词典查表得 $0$ 分，致整箱 $\bar{s}_4=0.375 < \tau$）；\textbf{(4)} \textbf{两次真实持续高冲突事件}（$E_1$ 在 $t=5,6,7$ 连续越阈，于 $t=6$ 确认起始 $o_6=1$；$E_2$ 在 $t=9,10$ 连续越阈，于 $t=10$ 确认起始 $o_{10}=1$）。表~\ref{tab:q1_trace} 与图~\ref{fig:q1_trace} 完整记录了每一步的数据结构状态与 DP 填表轨迹。
+取 $T = 12$ 小时、每箱 $n_t = 4$ 条评论的小规模实例，设参数 $\rho = 0.50$（前 2 条均值），$\tau = 0.60, L = 3, d = 2, H = 3, C = 3, K = 2, \alpha = 0.10$。实例包含四种情况：\textbf{(1)} 平稳讨论（$t=1,3,8,11,12$）；\textbf{(2)} 单小时噪声尖峰（$t=2$，$\bar{s}_2=0.800$，随后回落）；\textbf{(3)} 含反讽句的升温期（$t=4$，反讽句 \texttt{"oh brilliant genius move"} 词典得分为 $0$，整箱 $\bar{s}_4=0.375 < \tau$）；\textbf{(4)} 两次持续冲突事件（$E_1$ 在 $t=5,6,7$ 越阈，于 $t=6$ 确认 $o_6=1$；$E_2$ 在 $t=9,10$ 越阈，于 $t=10$ 确认 $o_{10}=1$）。逐步状态见表~\ref{tab:q1_trace} 与图~\ref{fig:q1_trace}。
 
 \begin{table}[htbp]
   \centering
-  \caption{第一问算法在 $T=12$ 微型实例上的逐步执行轨迹表（$\tau=0.60, L=3, d=2, H=3, C=3, K=2$）}
+  \caption{第一问算法在 $T=12$ 小规模实例上的执行过程表（$\tau=0.60, L=3, d=2, H=3, C=3, K=2$）}
   \label{tab:q1_trace}
   \resizebox{\linewidth}{!}{%
   \begin{tabular}{c r l r r c c c c c r r r l}
     \toprule
-    $t$ & $\bar{s}_t$ & 单调队列 $Q$ & $M_t$ & 窗均值 & $b_t$ & $u_t$ & $z_t$ & $o_t$ & 在线越线 & $g(t)$ & $DP[t][1]$ & $DP[t][2]$ & 状态解读与关键动作 \\
+    $t$ & $\bar{s}_t$ & 单调队列 $Q$ & $M_t$ & 窗均值 & $b_t$ & $u_t$ & $z_t$ & $o_t$ & 在线越线 & $g(t)$ & $DP[t][1]$ & $DP[t][2]$ & 状态说明 \\
     \midrule
     1 & 0.075 & \texttt{[1]} & 0.075 & 0.075 & 0 & 0 & 0 & 0 & 0 & 0.0 & 0.0 & 0.0 & 平稳期，$1$ 入队 \\
-    2 & 0.800 & \texttt{[2]} & 0.800 & 0.438 & 1 & 1 & 0 & 0 & \textbf{\color{amber}1} & 0.0 & 0.0 & 0.0 & $0.800>\bar{s}_1$ 弹空旧队；\textbf{\color{amber}在线规则误报尖峰} \\
-    \textbf{\color{teal}3} & 0.075 & \texttt{[2, 3]} & 0.800 & 0.317 & 0 & 0 & 0 & 0 & 0 & \textbf{1.2} & \textbf{\color{teal}1.2} & 1.2 & 尖峰中断 $u_3=0$；\textbf{\color{teal}DP 选 $a_1^*=3$（提前 2h 覆 $E_1$）} \\
-    4 & 0.375 & \texttt{[2, 4]} & 0.800 & 0.417 & 0 & 0 & 0 & 0 & 0 & 1.1 & 1.2 & 1.2 & $3$ 被弹出；\textbf{反讽句得 0 分致潜伏升温漏检} \\
-    5 & 0.850 & \texttt{[5]} & 0.850 & 0.433 & 1 & 1 & 0 & 0 & \textbf{\color{amber}1} & 1.0 & 1.2 & 1.2 & $2$ 滑出左界，$4$ 被弹出；在线规则越线后滞后触发 \\
+    2 & 0.800 & \texttt{[2]} & 0.800 & 0.438 & 1 & 1 & 0 & 0 & \textbf{\color{amber}1} & 0.0 & 0.0 & 0.0 & 弹出 $1$；\textbf{\color{amber}在线越线规则对单箱尖峰误报} \\
+    \textbf{\color{teal}3} & 0.075 & \texttt{[2, 3]} & 0.800 & 0.317 & 0 & 0 & 0 & 0 & 0 & \textbf{1.2} & \textbf{\color{teal}1.2} & 1.2 & $u_3$ 归零；\textbf{\color{teal}DP 选 $a_1^*=3$（提前 2h 覆盖 $E_1$）} \\
+    4 & 0.375 & \texttt{[2, 4]} & 0.800 & 0.417 & 0 & 0 & 0 & 0 & 0 & 1.1 & 1.2 & 1.2 & 弹出 $3$；反讽评论得 $0$ 分未越阈 \\
+    5 & 0.850 & \texttt{[5]} & 0.850 & 0.433 & 1 & 1 & 0 & 0 & \textbf{\color{amber}1} & 1.0 & 1.2 & 1.2 & $2$ 滑出窗口，$4$ 被弹出；在线规则越线后滞后触发 \\
     6 & 0.975 & \texttt{[6]} & 0.975 & 0.733 & 1 & 2 & 1 & \textbf{\color{crimson}1} & 0 & 0.0 & 1.2 & 1.2 & $u_6=2 \ge d$，\textbf{\color{crimson}确认事件 $E_1$ 起始（$o_6=1$）} \\
-    \textbf{\color{teal}7} & 0.725 & \texttt{[6, 7]} & 0.975 & 0.850 & 1 & 3 & 1 & 0 & 0 & \textbf{1.2} & 1.2 & \textbf{\color{teal}2.4} & $7-3 \ge C$ 满足冷却；\textbf{\color{teal}DP 选 $a_2^*=7$（由 $DP[4][1]+1.2$）} \\
-    8 & 0.075 & \texttt{[6, 7, 8]} & 0.975 & 0.592 & 0 & 0 & 0 & 0 & 0 & 1.1 & 1.2 & 2.4 & 队列满长 $L=3$；保持 $DP[7][2]=2.4$ \\
-    9 & 0.900 & \texttt{[9]} & 0.900 & 0.567 & 1 & 1 & 0 & 0 & \textbf{\color{amber}1} & 1.0 & 1.2 & 2.4 & $6$ 滑出，$7,8$ 被弹；\textbf{\color{amber}若锁死 $K=2$ 在线规则将漏报 $E_2$} \\
+    \textbf{\color{teal}7} & 0.725 & \texttt{[6, 7]} & 0.975 & 0.850 & 1 & 3 & 1 & 0 & 0 & \textbf{1.2} & 1.2 & \textbf{\color{teal}2.4} & 满足冷却 $7-3 \ge 3$；\textbf{\color{teal}DP 选 $a_2^*=7$（$DP[4][1]+1.2$）} \\
+    8 & 0.075 & \texttt{[6, 7, 8]} & 0.975 & 0.592 & 0 & 0 & 0 & 0 & 0 & 1.1 & 1.2 & 2.4 & 队列满长 $L=3$；维持最优值 $2.4$ \\
+    9 & 0.900 & \texttt{[9]} & 0.900 & 0.567 & 1 & 1 & 0 & 0 & \textbf{\color{amber}1} & 1.0 & 1.2 & 2.4 & $6$ 滑出，$7,8$ 被弹出；若限 $K=2$ 在线规则已无配额 \\
     10 & 1.000 & \texttt{[10]} & 1.000 & 0.658 & 1 & 2 & 1 & \textbf{\color{crimson}1} & 0 & 0.0 & 1.2 & 2.4 & $u_{10}=2 \ge d$，\textbf{\color{crimson}确认事件 $E_2$ 起始（$o_{10}=1$）} \\
     11 & 0.075 & \texttt{[10, 11]} & 1.000 & 0.658 & 0 & 0 & 0 & 0 & 0 & 0.0 & 1.2 & 2.4 & 冲突回落，$z_{11}=0$ \\
-    12 & 0.000 & \texttt{[10, 11, 12]} & 1.000 & 0.358 & 0 & 0 & 0 & 0 & 0 & 0.0 & 1.2 & \textbf{2.4} & 扫描结束；自 $DP[12][2]$ 回溯得 $A^*=\{3, 7\}$ \\
+    12 & 0.000 & \texttt{[10, 11, 12]} & 1.000 & 0.358 & 0 & 0 & 0 & 0 & 0 & 0.0 & 1.2 & \textbf{2.4} & 结束并回溯得最优报警集 $A^*=\{3, 7\}$ \\
     \bottomrule
   \end{tabular}%
   }
@@ -292,259 +259,194 @@
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.98\linewidth]{figures/fig1_q1_trace.pdf}
-  \caption{第一问双阶段确定性算法在 12 小时微型实例上的执行过程可视化。(a) 词典得分 $\bar{s}_t$、单调队列极值曲线 $M_t$ 及在线越线规则（橙色三角）与离线预算 DP 最优决策点（青色菱形）对比；(b) 动态规划价值矩阵 $DP[t][k]$ 与最优回溯路径（红框与箭头）。}
+  \includegraphics[width=0.97\linewidth]{figures/fig1_q1_trace.pdf}
+  \caption{第一问算法在 12 小时实例上的执行过程。(a) 词典得分、单调队列窗口极值与报警点对比；(b) 动态规划状态矩阵与回溯路径。}
   \label{fig:q1_trace}
 \end{figure}
 
-\noindent\textbf{实例追踪揭示的核心矛盾：}
-若采用因果在线越线规则（$\bar{s}_t \ge \tau$ 即报），不仅在 $t=2$ 被单箱尖峰骗出一次误报，且在 $t=5, 9$ 均只能等冲突已经越过红线后才被动响应（若严格限制预算 $K=2$，更会因 $t=2$ 误报耗尽配额而彻底漏掉第二次大事件 $E_2$）。反之，阶段二离线 DP 精准求得最优解 $A^* = \{3, 7\}$（总效用 $2.40$，两次均在首个高值小时前提前预警且零误报），但它在 $t=3$ 决策时必须预知 $o_6=1$ 的未来真值——这一“因果性与提前量不可兼得”的张力，直接驱动我们走向第二问的人工智能求解。
+从追踪结果可见：在线越线规则在 $t=2$ 因单箱尖峰产生误报，在 $t=5,9$ 只能在越线后滞后触发；离线动态规划求出了最优解 $A^*=\{3,7\}$（总效用 $2.40$，两次均提前预警且无误报），但它依赖已知未来事件时刻 $\mathcal{O}$。
 
-\subsection{复杂度分析与适用范围}
+\subsection{复杂度与适用范围分析}
 
-\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
-  \item \textbf{时间复杂度：}设全周期总评论数为 $N_{\text{com}} = \sum_{t=1}^T n_t$，总词元数为 $N_{\text{tok}}$。词典采用哈希表存储时，词元查表总耗时 $O(N_{\text{tok}})$；每箱采用快速选择（Introselect）取前 $m_t$ 高分评论耗时 $O(n_t)$，全周期聚合耗时 $O(N_{\text{com}})$。阶段一中，每个时间箱下标至多入队 $Q$ 一次、出队一次，均摊开销严格为 $O(1)$，故滑动检测总时间为 $O(T)$。阶段二预计算 $g(t)$ 耗时 $O(T)$，二维状态表共 $T \times K$ 个单元格且转移为 $O(1)$，耗时 $O(T \cdot K)$。综上，\textbf{总时间复杂度为 $O(N_{\text{tok}} + N_{\text{com}} + T \cdot K)$}，对输入规模呈严格线性增长。
-  \item \textbf{空间复杂度：}词典哈希表占 $O(|\mathcal{V}|)$；单调队列长度不超过 $L$，占 $O(L)$；阶段二需要回溯最优路径时存储布尔表 $\text{Take}[T][K]$ 占 $O(T \cdot K)$（若仅需计算最优效用值，用长度为 $C+1$ 的环形滚动数组即可压缩至 $O(C \cdot K)$）。
-  \item \textbf{适用范围边界：}该确定性方法适用于\textbf{(1) 违规特征高度显式化}（如固定黑名单词汇、垃圾外链正则匹配）、\textbf{(2) 流量基数平稳且信噪比高}、\textbf{(3) 仅要求“越线即拦截”的实时硬护栏或事后离线复盘审计}（用于在历史日志上计算人工审核调度的理论性能上限）。一旦进入语义隐晦、无标注且要求提前数小时在线预警的开放社区，确定性范式便触及天花板。
+\begin{itemize}[leftmargin=1.8em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{复杂度：}设总评论数为 $N_{\text{com}}$、总词元数为 $N_{\text{tok}}$。哈希词典计分耗时 $O(N_{\text{tok}})$，每箱快速选择耗时 $O(n_t)$（合计 $O(N_{\text{com}})$）；单调队列中各下标最多入队、出队各一次，耗时 $O(T)$；动态规划填表耗时 $O(T \cdot K)$。总时间复杂度为 $O(N_{\text{tok}} + N_{\text{com}} + T \cdot K)$。额外空间复杂度为 $O(|\mathcal{V}| + L + T \cdot K)$（若仅求最优值可滚动压缩至 $O(C \cdot K)$）。
+  \item \textbf{适用范围：}适用于\textbf{(1)} 违规词特征明确（如固定违禁词、黑名单链接过滤）、\textbf{(2)} 流量平稳且噪声较小、\textbf{(3)} 仅需越线即触发的实时拦截或历史日志的事后最优基准核算。对于语义隐晦、缺少标签且需要提前在线预警的场景则不再适用。
 \end{itemize}
 
 % ═══════════════════════════════════════════════════════════════════════
 % 第二问（30 分）｜让它可智能
 % ═══════════════════════════════════════════════════════════════════════
-\section{第二问（30 分）｜让它可智能：千万级无标签动态流上的语义迁移与时序预警}
+\section{第二问（30 分）｜让它可智能}
 
-\subsection{回归真实条件：第一问确定性方法为何不再够用？}
+\subsection{真实条件与第一问方法的局限}
 
-现在我们将问题放回真实互联网条件——\textbf{“规模变大 + 信息不全 + 动态变化”三重条件同时成立}的 OpenIndex Hacker News 全站公开评论流（2020-01-01 至 2022-12-31 连续 36 个月，原始评论 11,069,773 条；剔除审核屏蔽与用户删除空记录后含 \textbf{10,573,046 条存活可见评论}，按 UTC 小时聚合为 \textbf{26,304 个连续小时箱}，中位密度 353 条/小时）。在此真实场景下，第一问的方法暴露出三项根本性失效：
+将问题放回真实条件——同时存在\textbf{规模变大、信息不全与动态变化}的 OpenIndex Hacker News 全站评论流（2020--2022 年连续 36 个月，剔除被屏蔽和删除空记录后共 \textbf{10,573,046 条存活评论}，按 UTC 小时聚为 \textbf{26,304 个小时箱}，中位密度 353 条/小时）。第一问方法在此不再够用，原因有三：
+\begin{enumerate}[leftmargin=2em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{缺少冲突标签且语义隐晦：}真实数据仅有原始文本与父子回复关系，无人工冲突事件标注；同时社区争论多表现为反讽质疑、愤怒情绪及回复观点分歧，固定词典难以覆盖。
+  \item \textbf{小时级聚合噪声大：}全站评论流在 1 小时箱宽下的均值分半信度仅为 \textbf{0.731}（到 12 小时才升至 \textbf{0.953}）。直接套用第一问的二值硬阈值规则（$\mathbb{I}[\bar{c}_t \ge \tau]$）会被大量单小时噪声触发，无法满足低误报预算约束。
+  \item \textbf{在线预测无法获取未来序列：}在线决策时刻 $t$ 无法观测 $(t, t+24]$ 的未来评论，离线 DP 的真实收益 $g(t)$ 不可得；而在线越线规则没有利用越线前的活跃度变化与情绪累积趋势，缺乏提前预警能力。
+\end{enumerate}
+
+\subsection{人工智能求解过程：数据与经验如何进入模型}
+
+我们结合\textbf{预训练表示学习、统计分布校准与深度序列建模}重新求解，用模型基于历史窗口估计的事件发生概率 $\hat{p}_t = P(y_t = 1 \mid \mathbf{X}_{t-L+1:t})$ 替代第一问中未知的 $g(t)$。数据和经验从三个环节进入求解过程：
 
 \begin{enumerate}[leftmargin=2em,itemsep=2pt,topsep=2pt]
-  \item \textbf{信息不全（无标签与语义隐式化）：}真实归档只有带时间戳的原始评论文本与父子回复 ID，\textbf{没有任何人工标注的“冲突事件”标签}。同时，技术社区的激烈冲突极少使用低级脏话词表，而是表现为夹杂反讽的专业质疑、高唤醒愤怒情绪，以及子回复对父评论观点的连续语义背离——静态词典对此几乎“失明”。
-  \item \textbf{动态变化与有限样本抖动：}真实评论密度随昼夜与热点剧烈起伏。实证分半信度检验表明，全站流在 1 小时粒度上的均值聚合信度仅为 \textbf{0.731}（单立场分量仅 0.445），要到 12 小时粒度才升至 \textbf{0.953}。第一问的二值硬阈值规则（$\mathbb{I}[\bar{c}_t \ge \tau]$）会被大量单小时局部噪声频繁击穿，在严格的每日误报预算下彻底瘫痪。
-  \item \textbf{未来不可观测下的提前量困境：}真实在线系统处于时刻 $t$ 时，未来区间 $(t, t+24]$ 的评论尚未产生，第一问阶段二 DP 赖以运转的局部真实收益 $g(t)$ 完全未知；而唯一能在线运行的阶段一越线规则本质是零阶持久性（Persistence）滞后检测，无法捕捉“当前风险分尚未越界、但回复盖楼速率与尾部情绪正在共振蓄积”的爆发前兆。
+  \item \textbf{跨语料预训练语义迁移（替代人工词表）：}利用外部标注语料训练的编码器提取三路评论级信号：
+  (1) \emph{攻击强度 $a_{t,i}$}：在 Wikipedia Detox 与 Jigsaw 共 139,526 条标注评论上微调 1 epoch 的 \texttt{XLM-RoBERTa}（两项留出集 AUC 分别为 \textbf{0.9802} 与 \textbf{0.9799}）；
+  (2) \emph{高唤醒愤怒情绪 $e_{t,i}$}：\texttt{DistilRoBERTa} 提取的愤怒概率（GoEmotions 测试集 AUC \textbf{0.8923}）；
+  (3) \emph{回复立场分歧度 $s_{t,i}$}：冻结 \texttt{MiniLM} 句向量计算的父子评论余弦距离 $1 - \cos(\mathbf{emb}_i, \mathbf{emb}_{\text{parent}})$（TweetEval 五议题方向一致率 \textbf{78.3\%}）。
+
+  \item \textbf{仅训练窗统计校准与尾部聚合（抑制分布偏度与灌水稀释）：}仅在历史训练校准窗 $\mathcal{T}_{\text{cal}}$ 上拟合各分量的经验累积分布函数（ECDF），映射为统一百分位后按 $0.5:0.3:0.2$ 融合为评论冲突分 $c_{t,i}$；每小时取 \textbf{Top-15\% 高分尾部均值}作为箱级状态 $\bar{c}_t$，并以校准窗 90 分位数 $\tau=0.8312$、连续 $d=3$ 小时越阈定义持续事件起始 $o_t$。
+  \emph{（独立效标核验：在校准窗外连续 7 个月共 \textbf{2,118,697 条评论}上，用未参与任何拟合的平台审核标记 \texttt{dead} 做零训练验证，复合指数 AUC 达 \textbf{0.6649}、有存活父评论的回复子集达 \textbf{0.7023}，优于各单分量；Top-15\% 尾部的 \texttt{dead} 率是其余评论的 \textbf{3.43 倍}，7,402 名同一作者内部配对平均高出 $+0.1086$。）}
+
+  \item \textbf{多维时序特征归纳（CNN-BiLSTM 预测）：}在非高值持续态的决策时刻 $t$，抽取过去 $L=24$ 小时的 \textbf{17 维因果特征序列} $\mathbf{X}_t \in \mathbb{R}^{24 \times 17}$（含风险分均值/尾部/斜率/差分动态、三分量均值、对数评论量及增减、回复深度、新作者占比与日周期编码）。输入两层一维卷积（核宽 3 和 5，32 通道）接两层双向 LSTM（每方向 64 隐单元，共 159,640 参数，12 随机种子平均集成），预测未来 $H=24$ 小时内出现新持续事件起始的概率 $\hat{p}_t$。
 \end{enumerate}
 
-\subsection{人工智能思维重求解：数据与经验如何进入求解过程？}
+\subsection{与第一问在同一指标上的对照}
 
-针对上述瓶颈，我们运用人工智能思维——\textbf{预训练表示学习与知识迁移、不确定性统计校准、多变量深度序列建模}——重构求解链路。其核心思想是：\textbf{用从大规模数据中习得的条件风险概率估计 $\hat{p}_t = P(y_t = 1 \mid \mathbf{X}_{t-L+1:t})$，去替代第一问中不可观测的上帝视角收益 $g(t)$}。数据与经验通过以下三个层次逐级进入求解过程：
-
-\begin{enumerate}[leftmargin=2em,itemsep=3pt,topsep=3pt]
-  \item \textbf{第一层：外部标注语料的语义经验迁移（替代手工词表）。}
-  在目标平台无冲突标签的条件下，我们引入跨语料预训练 Transformer 模型提取三路互补语义信号：
-  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
-    \item \emph{攻击强度 $a_{t,i} \in [0,1]$：}在 139,526 条外部人工标注评论（Wikipedia Detox 与 Jigsaw 毒性语料）上经 1 epoch 轻量对齐的多语言 \texttt{XLM-RoBERTa} 检测器，在两项外部留出集上 ROC-AUC 分别达 \textbf{0.9802} 与 \textbf{0.9799}；
-    \item \emph{高唤醒愤怒情绪 $e_{t,i} \in [0,1]$：}采用 \texttt{DistilRoBERTa} 情绪分类器提取愤怒概率（GoEmotions 官方测试集 AUC \textbf{0.8923}），比宽泛的负面极性更精准刻画冲突升级；
-    \item \emph{父子回复立场分歧度 $s_{t,i} \in [0,2]$：}利用冻结的 \texttt{MiniLM} 句向量编码器，因果计算每条子回复与已发布父评论的语义余弦距离 $1 - \cos(\mathbf{emb}_i, \mathbf{emb}_{\text{parent}})$（TweetEval 五议题极化方向一致率 \textbf{78.3\%}）。
-  \end{itemize}
-
-  \item \textbf{第二层：历史训练窗的统计分布经验校准（抗稀释与防泄漏去噪）。}
-  三路原始分数量纲与偏度迥异。我们\textbf{仅在历史校准训练窗 $\mathcal{T}_{\text{cal}}$ 上}拟合各分量的经验累积分布函数（ECDF），将其统一映射为无量纲百分位 $\tilde{r}_{t,i} = \mathrm{ECDF}_r(r_{t,i}) \in [0,1]$，再按构念直接度先验加权融合为评论级冲突指数 $c_{t,i} = 0.5\tilde{a}_{t,i} + 0.3\tilde{e}_{t,i} + 0.2\tilde{s}_{t,i}$。针对单小时数百条日常评论对局部骂战的稀释效应，采用 \textbf{Top-15\% 高分尾部均值}聚合为小时级风险轨迹 $\bar{c}_t$，并以校准窗第 90 百分位 $\tau = Q_{0.90}(\bar{c}_{\mathcal{T}_{\text{cal}}}) = 0.8312$、连续 $d=3$ 小时越阈定义持续高值事件起始 $o_t$。
-  \emph{（独立站内效标验证：在校准窗外连续 7 个月共 \textbf{2,118,697 条评论}上，对照从未参与任何拟合或训练的 Hacker News 平台真实审核屏蔽标记 \texttt{dead} 开展零训练检验，复合指数 AUC 达 \textbf{0.6649}，有存活父评论回复子集达 \textbf{0.7023}，距 231 组权重事后穷举上限仅差 0.0024；Top-15\% 尾部 \texttt{dead} 率达其余评论的 \textbf{3.43 倍}，且在 7,402 名同一作者内部配对中显著高出 $+0.1086$，证实无监督指数真实捕捉了社区审核压力。）}
-
-  \item \textbf{第三层：历史多维动态的序列经验归纳（CNN-BiLSTM 时序预测）。}
-  在每个候选决策时刻 $t$（当前未处于持续高值态 $z_t=0$），构建过去 $L=24$ 小时的 \textbf{17 维纯因果特征张量} $\mathbf{X}_t \in \mathbb{R}^{24 \times 17}$，耦合四类历史经验：\textbf{(1)} 风险轨迹水平与斜率/差分动态（6 维 + 状态锚点 1 维）；\textbf{(2)} 三分量均值（3 维）；\textbf{(3)} 讨论活跃度（对数评论量及其 1 小时差分，2 维）；\textbf{(4)} 回复树平均深度、新卷入作者占比与日周期正余弦编码（5 维）。输入两层一维卷积（核宽 3 和 5，32 通道，捕捉局部骤升形态）与两层双向 LSTM（每方向 64 隐单元，整合 24 小时上下文依赖，共 159,640 参数），经 12 个固定随机种子集成，输出未来 $H=24$ 小时内发生新持续事件起始（$y_t = \mathbb{I}[\exists \ell \in (t, t+24]: o_\ell = 1]$）的综合风险概率 $\hat{p}_t$。
-\end{enumerate}
-
-\subsection{与第一问在同一指标上的严格定量对照}
-
-为保证对照绝对公平，我们将三年全站序列按严格时间顺序（75\% 训练 19,479 窗口 / 12.5\% 验证 3,207 窗口 / 12.5\% 测试 \textbf{3,191 窗口、38 个独立事件}，剔除全部跨界标签窗口，测试暴露期 136 天）划分。在完全相同的测试集上，将第一问范式的确定性规则代表——\textbf{二值阈值持续性（Binary Persistence，$\mathbb{I}[\bar{c}_t \ge \tau]$）}及赋予连续分值的\textbf{连续当前指数（Current Index，$\bar{c}_t$ 无记忆单点阈值）}——与第二问的统计学习及深度时序模型置于\textbf{同一套窗口级排序指标（平均精度 AP、ROC-AUC）}与\textbf{同一验证集误报预算（$\le 0.30$ 次/天，24h 冷却）下的事件级报警指标}中正面对比，结果如表~\ref{tab:q2_compare} 与图~\ref{fig:q2_compare} 所示。
+将三年序列按时间先后严格划分为 75\% 训练（19,479 窗口）、12.5\% 验证（3,207 窗口）与 12.5\% 测试（\textbf{3,191 窗口、38 个独立事件}，暴露期 136 天，剔除跨界窗口）。在相同测试窗口上，统一对比\textbf{窗口排序平均精度（AP）}，以及在\textbf{验证集误报预算 $\le 0.30$ 次/天（24h 冷却）}下选定阈值后的\textbf{测试事件检出率、实际日均误报与物理提前时间}（表~\ref{tab:q2_compare}、图~\ref{fig:q2_compare}）。
 
 \begin{table}[htbp]
   \centering
-  \caption{第一问确定性阈值范式与第二问智能方法在同一时间留出测试集上的同指标对照（3,191 窗口，38 事件，验证误报预算 $\le 0.30$ 次/天，置信区间基于 2,000 次 24h 配对移动块 Bootstrap）}
+  \caption{第一问确定性规则与第二问智能方法在同一时间留出测试集上的同指标对照（3,191 窗口，38 事件，验证误报预算 $\le 0.30$ 次/天，24h 移动块 Bootstrap 2,000 次）}
   \label{tab:q2_compare}
   \resizebox{\linewidth}{!}{%
   \begin{tabular}{l l r r l r r r c c}
     \toprule
-    \textbf{方法范式} & \textbf{具体模型} & \textbf{窗口 AP} & \textbf{AUC} & \textbf{CNN-BiLSTM 配对 $\Delta$AP [95\% CI]} & \textbf{确认检出} & \textbf{首高前检出} & \textbf{首高前 $\ge$6h} & \textbf{测试误报/天 (FAR)} & \textbf{中位提前(确认/首高)} \\
+    \textbf{类别} & \textbf{模型} & \textbf{窗口 AP} & \textbf{AUC} & \textbf{相对对比模型 $\Delta$AP [95\% CI]} & \textbf{确认检出} & \textbf{首高前检出} & \textbf{首高前 $\ge$6h} & \textbf{测试误报/天 (FAR)} & \textbf{中位提前(确认/首高)} \\
     \midrule
-    基准下限 & Climatology（常数基率） & 0.2297 & 0.5000 & \textbf{+0.1615 [+0.0763, +0.2506]} & 0 (0.0\%) & 0 (0.0\%) & 0 (0.0\%) & 0.000 (—) & — / — \\
-    \textbf{\color{amber}第一问范式} & \textbf{\color{amber}Binary Persistence（硬阈值）} & \textbf{0.2631} & 0.5544 & \textbf{+0.1267 [+0.0500, +0.2090]} & \textbf{0 (0.0\%)} & \textbf{0 (0.0\%)} & \textbf{0 (0.0\%)} & 0.000 (无工作点) & — / — \\
+    常数下限 & Climatology（训练集基率） & 0.2297 & 0.5000 & \textbf{+0.1615 [+0.0763, +0.2506]} & 0 (0.0\%) & 0 (0.0\%) & 0 (0.0\%) & 0.000 (—) & — / — \\
+    \textbf{\color{amber}第一问规则} & \textbf{\color{amber}Binary Persistence（二值硬阈值）} & \textbf{0.2631} & 0.5544 & \textbf{+0.1267 [+0.0500, +0.2090]} & \textbf{0 (0.0\%)} & \textbf{0 (0.0\%)} & \textbf{0 (0.0\%)} & 0.000 (无合法阈值) & — / — \\
     \textbf{\color{amber}第一问扩展} & \textbf{\color{amber}Current Index（单箱连续分）} & \textbf{0.3154} & 0.5777 & \textbf{+0.0719 [+0.0092, +0.1407]} & 24 (63.2\%) & 11 (28.9\%) & 8 (21.1\%) & 0.272 (0.607) & +1.0h / \textbf{\color{crimson}$-$1.0h} \\
     \midrule
-    统计特征基线 & Activity LogReg（纯评论量） & 0.2762 & 0.5380 & \textbf{+0.1095 [+0.0472, +0.1758]} & 15 (39.5\%) & 11 (28.9\%) & 8 (21.1\%) & 0.243 (0.688) & +8.0h / +6.0h \\
-    树模型集成 & XGBoost（108 维统计树） & 0.2887 & 0.5765 & \textbf{+0.1006 [+0.0217, +0.1715]} & 20 (52.6\%) & 13 (34.2\%) & 8 (21.1\%) & 0.257 (0.636) & +5.0h / +3.0h \\
-    线性统计汇总 & Summary LogReg（108 维线性） & 0.3342 & 0.5905 & +0.0514 [$-$0.0086, +0.1083] & 26 (68.4\%) & \textbf{19 (50.0\%)} & \textbf{12 (31.6\%)} & \textbf{\color{crimson}0.324\textsuperscript{$\dagger$}} (0.629) & +6.0h / +4.0h \\
-    神经门控对照 & AVH-Net（多分支门控网络） & 0.3644 & \textbf{0.6229} & +0.0229 [$-$0.0197, +0.0699] & 27 (71.1\%) & 14 (36.8\%) & 10 (26.3\%) & \textbf{0.169 (0.460)} & +4.0h / +2.0h \\
-    \textbf{\color{navy}第二问核心} & \textbf{\color{navy}CNN-BiLSTM（时序智能预警）} & \textbf{\color{navy}0.3873} & 0.6198 & —（主参考模型） & \textbf{\color{navy}28 (73.7\%)} & 14 (36.8\%) & 10 (26.3\%) & \textbf{0.250} (0.548) & \textbf{+2.5h / +0.5h} \\
+    统计基线 & Activity LogReg（仅评论量） & 0.2762 & 0.5380 & \textbf{+0.1095 [+0.0472, +0.1758]} & 15 (39.5\%) & 11 (28.9\%) & 8 (21.1\%) & 0.243 (0.688) & +8.0h / +6.0h \\
+    树模型 & XGBoost（108 维摘要特征） & 0.2887 & 0.5765 & \textbf{+0.1006 [+0.0217, +0.1715]} & 20 (52.6\%) & 13 (34.2\%) & 8 (21.1\%) & 0.257 (0.636) & +5.0h / +3.0h \\
+    线性模型 & Summary LogReg（108 维线性） & 0.3342 & 0.5905 & +0.0514 [$-$0.0086, +0.1083] & 26 (68.4\%) & \textbf{19 (50.0\%)} & \textbf{12 (31.6\%)} & \textbf{\color{crimson}0.324\textsuperscript{$\dagger$}} (0.629) & +6.0h / +4.0h \\
+    神经对照 & AVH-Net（多分支门控网络） & 0.3644 & \textbf{0.6229} & +0.0229 [$-$0.0197, +0.0699] & 27 (71.1\%) & 14 (36.8\%) & 10 (26.3\%) & \textbf{0.169 (0.460)} & +4.0h / +2.0h \\
+    \textbf{\color{navy}第二问主模型} & \textbf{\color{navy}CNN-BiLSTM（时序预警）} & \textbf{\color{navy}0.3873} & 0.6198 & —（主参考模型） & \textbf{\color{navy}28 (73.7\%)} & 14 (36.8\%) & 10 (26.3\%) & \textbf{0.250} (0.548) & \textbf{+2.5h / +0.5h} \\
     \bottomrule
   \end{tabular}%
   }
   \vspace{2pt}
-  \par\raggedright\tiny 注：\textsuperscript{$\dagger$}表示测试集实际日均误报超出 $0.30$ 次/天预算上限；“首高”指连续 3 小时高值段的第 1 个越阈小时（$t_{\text{high}} = e - 2$），中位首高提前量为负表示报警发生在冲突首次越阈之后。
+  \par\raggedright\tiny 注：\textsuperscript{$\dagger$}表示测试集误报超出 $0.30$ 次/天预算；“首高”指连续 3 小时越阈段的第 1 个高值小时（$t_{\text{high}} = e - 2$），负值表示报警晚于首次越阈。
 \end{table}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.99\linewidth]{figures/fig2_q2_same_metric.pdf}
-  \caption{第二问智能方法与第一问确定性规则在三年全站留出集上的同指标对照。(a) 窗口级排序 AP 对比；(b) 验证集 $\le 0.30$ 次/天误报预算下的事件检出与物理提前量分层对比。}
+  \includegraphics[width=0.98\linewidth]{figures/fig2_q2_same_metric.pdf}
+  \caption{第二问智能方法与第一问确定性规则在三年留出测试集上的同指标对比。(a) 窗口级排序 AP；(b) $\le 0.30$ 次/天误报预算下的事件检出数与提前量。}
   \label{fig:q2_compare}
 \end{figure}
 
-\noindent\textbf{同指标对照的三大核心发现：}
-\begin{enumerate}[leftmargin=2em,itemsep=1.5pt,topsep=2pt]
-  \item \textbf{硬阈值规则在真实噪声与预算约束下彻底失效：}第一问的二值持续性规则（$\mathbb{I}[\bar{c}_t \ge \tau]$）不仅 AP 仅为 \textbf{0.2631}，而且由于验证期内大量孤立单小时越阈不会演变为持续 3 小时事件，触发 $\bar{c}_t \ge \tau$ 的误报率远超 $0.30$ 次/天上限，导致验证选点被迫将报警阈值推高至无触发区，测试集检出为 \textbf{0/38}。
-  \item \textbf{无时序记忆的单点连续阈值仍困于“事后滞后”：}即使允许当前指数 $\bar{c}_t$ 在验证集上自由上调连续阈值（Current Index），其 AP 为 0.3154、检出 24/38（63.2\%），但相对首个高值小时的中位提前量为 \textbf{$-1.0$ 小时}——即半数以上命中都是在冲突已经突破高风险线 1 小时后才发出的“事后追认”。
-  \item \textbf{多维时序耦合实现了真正的“预算内早期预警”：}CNN-BiLSTM 将窗口 AP 提升至 \textbf{0.3873}（相对二值持续性与连续当前指数的 24h 块 Bootstrap 配对增量分别为 \textbf{+0.1267} 与 \textbf{+0.0719}，95\% 置信区间均严格大于零）；在严格守住误报预算（实际 \textbf{0.250 次/天}）的前提下检出 \textbf{28/38（73.7\%）}个事件，将中位首高提前量扭转为正值（\textbf{+0.5h}，距确认起始 \textbf{+2.5h}），其中 \textbf{14/38（36.8\%）}严格早于首个高值小时，\textbf{10/38（26.3\%）}物理提前至少 6 小时。
-\end{enumerate}
+对照结果表明：
+(1) 第一问的二值硬阈值规则（Binary Persistence）AP 仅为 \textbf{0.2631}，且因验证集上单小时噪声越阈过多、误报超过 $0.30$ 次/天上限，无法选出可用报警阈值（检出 \textbf{0/38}）；
+(2) 单时点连续阈值（Current Index）虽可检出 24/38，但相对首高小时的中位提前量为 \textbf{$-1.0$ 小时}，多数报警发生在首次越阈之后；
+(3) CNN-BiLSTM 将 AP 提升至 \textbf{0.3873}（配对增量区间严格大于零），在预算内（\textbf{0.250 次/天}）检出 \textbf{28/38（73.7\%）}个事件，中位首高提前量转为 \textbf{+0.5h}（确认前 \textbf{+2.5h}），其中 \textbf{10/38} 提前至少 6 小时。
 
-\subsection{智能方法在什么情况下会失效？（实证边界剖析）}
+\subsection{失效情况分析}
 
-人工智能并非万能解药。通过严苛的跨时段检验与受控协议审计（图~\ref{fig:q2_failure}），我们锁定了第二问方案的四类明确失效场景：
+结合跨时段实验与受控协议审计（图~\ref{fig:q2_failure}），第二问方法在以下四类情况下会出现退化或失效：
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.99\linewidth]{figures/fig3_q2_failure_audit.pdf}
-  \caption{第二问智能方法的实证失效边界与协议审计。(a) 四个互不重叠 9 个月独立时段的基率漂移与线性模型局部反超；(b) 随机窗口划分导致的重叠记忆泄漏幻觉；(c) 1 小时输入延迟在全评估段造成的一致性能衰减。}
+  \includegraphics[width=0.98\linewidth]{figures/fig3_q2_failure_audit.pdf}
+  \caption{第二问方法的失效边界与协议审计。(a) 四个独立 9 个月时段的基率变化与模型表现波动；(b) 随机窗口划分造成的泄漏偏差；(c) 1 小时输入延迟下的 AP 下降。}
   \label{fig:q2_failure}
 \end{figure}
 
-\begin{enumerate}[leftmargin=2em,itemsep=2pt,topsep=2pt]
-  \item \textbf{剧烈概念漂移与少事件平稳期的过参数化退化：}在三年全量划分中，正例窗口基准率从训练期的 $0.0708$ 漂移至测试期的 $0.2297$（超 3 倍）。当我们将三年切分为 4 个互不重叠的 9 个月时段各自独立训练测试时（图~\ref{fig:q2_failure}a），CNN-BiLSTM 四段宏平均 AP 回落至 \textbf{0.2545}；在测试期仅含 4 个事件的低活跃时段 3，参数更少、抗过拟合更强的线性摘要逻辑回归（Summary LogReg，AP 0.2946）反超了深度网络（0.2389），二者四段配对置信区间跨零（$[-0.0388, +0.0884]$）。这说明\textbf{当历史正例样本稀缺或社区议题分布突变时，深度时序网络相对简单统计模型不再具备稳健优势}。
-  \item \textbf{流式数据采集与推理延迟场景（时效性脆弱）：}保持模型权重与目标不变，仅将输入特征窗口人为滞后 \textbf{1 小时}（模拟爬虫积压或 GPU 批处理排队，图~\ref{fig:q2_failure}c），全部 5 个评估段的 AP 一致下跌，三年主留出集显著下降 \textbf{$-0.0307$}（95\% CI $[-0.0442, -0.0175]$）；且全站每小时数百条跨帖评论聚合会稀释单帖早期的微弱信号，使提前 $\ge 6$ 小时远期窗口的 AP 降至 $0.2200$。一旦流处理链路延迟超过 1--2 小时，智能模型的临近预警增益便迅速蒸发。
-  \item \textbf{语义对抗规避与高热度良性辩论误伤：}一方面，恶意群体可通过“阴阳怪气”的礼貌反讽、圈层暗语绕过预训练毒性编码器，或通过协同水军灌入大量温和短评将真实攻击挤出 Top-15\% 尾部窗口；另一方面，测试集误报比 $\text{FAR} = 0.548$ 揭示了一个冷酷现实——\textbf{模型发出的 62 次警报中仍有 34 次未演化为持续冲突事件}（多为围绕热点技术发布的高强度正常争鸣）。
-  \item \textbf{违背时间因果的评估协议失效（数据泄漏假象）：}图~\ref{fig:q2_failure}b 展示了最具警示性的失效：在同一目标上，若照搬部分舆情预测文献的“滑动窗口池化后随机划分训练/测试集”，由于相邻小时的 24h 窗口共享 23 小时输入与高度重叠的未来标签，CNN-BiLSTM 测试 AP 会从真实的 \textbf{0.3873} 虚假飙升至近乎满分的 \textbf{0.9979}（虚高 $+0.6106$）。这种实验室里的“完美模型”一旦部署上线面对真实未来流，将遭遇灾难性崩盘。
+\begin{enumerate}[leftmargin=2em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{分布漂移与少事件时段：}三年数据中测试段正例基率（$0.2297$）约为训练段（$0.0708$）的 3.2 倍。切分为 4 个互不重叠的 9 个月时段独立训练后（图~\ref{fig:q2_failure}a），CNN-BiLSTM 宏平均 AP 降至 \textbf{0.2545}；在仅含 4 个测试事件的低活跃时段 3，简单线性模型 Summary LogReg（0.2946）表现反而高于 CNN-BiLSTM（0.2389），说明正例稀缺或分布突变时复杂网络容易过拟合。
+  \item \textbf{数据链路延迟超过 1 小时：}固定模型不变，仅将输入特征窗口滞后 \textbf{1 小时}（图~\ref{fig:q2_failure}c），5 个评估段的 AP 全部下降，三年主留出集下降 \textbf{$-0.0307$}（95\% CI $[-0.0442, -0.0175]$）。模型增益主要来自事件爆发前数小时的临近信号，流处理积压会直接削弱预警效果。
+  \item \textbf{反讽暗语绕过与激烈技术争论误报：}隐晦反讽或大量普通评论灌水会削弱 Top-15\% 尾部信号；同时模型无法完全区分恶意骂战与高热度技术争论，测试集误报比仍达 $\text{FAR} = 0.548$（62 次报警中 34 次未发展为持续冲突）。
+  \item \textbf{错误的随机划分评估：}若将重叠的 24 小时滑动窗口混洗后随机划分训练与测试集（图~\ref{fig:q2_failure}b），相邻窗口高度重合会使测试 AP 从 \textbf{0.3873} 虚高至 \textbf{0.9979}，在实际线上预测未来数据时无法复现。
 \end{enumerate}
 
 % ═══════════════════════════════════════════════════════════════════════
 % 第三问（40 分）｜重新定义它
 % ═══════════════════════════════════════════════════════════════════════
-\section{第三问（40 分）｜重新定义它：边界重划、双轨回退与治理伦理}
+\section{第三问（40 分）｜重新定义它}
 
-走完“精确算法”与“深度时序建模”两级求解后，我们在第三问跳出算法竞赛思维，从社会技术系统（Socio-Technical System）的高度重新审视并定义这一问题。
+\subsection{重划问题边界与更换目标}
 
-\subsection{重划边界与更换目标：哪些部分绝不该交给 AI？}
+\noindent\textbf{1. 更换优化目标：从“拟合冲突分数”转向“有限人工注意力预算下的风险分流”。}
+前两问默认目标是提高预测分数或分类指标，但实际社区审核人力有限（如每天仅能深度响应 $B=0.30$ 次全站级预警）。若不限制误报频次，高频报警会导致审核员难以响应。因此问题目标应重新定义为：在锁定日均误报预算（$\text{FA/day} \le B$）和冷却期的前提下，尽可能提前筛选出高风险讨论供人工核查与引导降温。
 
-\noindent\textbf{1. 目标该不该换？——从“预测冲突分”换为“注意力预算约束下的早期人工分流”。}
-前两问隐含的技术目标是“让机器尽可能准地拟合冲突轨迹或事件标签”。但在真实社区运营中，审核团队每天能深度介入研判的工单数量是刚性受限的（即注意力预算 $B$，如每日不超过 $0.30$ 次全站级重度预警响应）。如果模型为了刷高 F1 而每天弹出 15 次警报，审核员将在一周内陷入“告警疲劳（Alarm Fatigue）”并关掉系统。因此，问题目标必须重定义为：
-\begin{quote}
-  \small\textbf{新目标定义：}在严格锁定审核员日均无效打扰上限（$\text{FA/day} \le B$）与强制冷却期的前提下，最大化高危演化态势的\textbf{早期可解释提请复核收益}，为社区人工温和降温（如置顶事实核查、折叠引战支线）争取物理提前时间。
-\end{quote}
+\noindent\textbf{2. 重划人机边界：言论违规裁决与自动封禁不该交给 AI。}
+在本问题中，\textbf{“态势排序与提请复核”可以交给 AI，但“言论定性与删帖封号”不应交给 AI 自动执行}。一方面，评论级指数对平台真实 \texttt{dead} 标记的零训练 AUC 为 $0.6649$（回复子集 $0.7023$），流级预警 $\text{FAR}=0.548$，直接自动处罚会造成过半误伤；另一方面，尖锐的学术或技术批评同样会带来高愤怒或高分歧得分，是否违规涉及社区公共讨论边界，必须由人工审核员最终判断。
 
-\noindent\textbf{2. 边界该划在哪里？——论证“言论终审与自动封禁绝不该交给 AI”。}
-题目允许论证“这个问题不该交给 AI”；我们的结论更为精确：\textbf{“早期态势感知与优先级排序”应当交给 AI，但“言论违规裁决与自动删帖封号”绝不该交给 AI}。实证依据有二：
-\begin{itemize}[leftmargin=1.8em,itemsep=1.5pt,topsep=2pt]
-  \item \emph{统计判别力的客观上限：}在 211.9 万条评论的站内 \texttt{dead} 效标检验中，即便复合指数显著优于单分量，其零训练 AUC 也仅为 $0.6649$（回复子集 $0.7023$）；流级预警在 $0.30$ 次/天预算下的误报比仍达 $\text{FAR}=0.548$（约每两次报警就有一次属于激烈但合法的技术争论）。若将 AI 分数直连自动封禁接口，超过半数的处置将是误伤。
-  \item \emph{公共讨论空间的价值不可通约性：}社区冲突与恶意违规并非等价概念。锋利的学术批评、对垄断商业决策的愤怒声讨同样会推高情绪与立场分歧分数。机器无法裁量“公共利益与表达边界”，因此\textbf{系统权责边界必须划死在“机器辅助排序（提请权）”与“人类审核员决断（裁决权）”之间}。
-\end{itemize}
+\subsection{真实系统中的组织、双轨共存与三级回退}
 
-\subsection{真实运行系统中的组织、双轨共存与三级回退架构}
-
-若把第一问与第二问的方案放进一个 $7 \times 24$ 小时真实运行的社区治理系统，第一问绝非被第二问淘汰的旧方案，而是支撑整个系统安全下限的\textbf{确定性底座}。我们设计了如图~\ref{fig:q3_arch} 所示的\textbf{“L0 确定性护栏 + L1 智能时序预警 + L2 人工研判台”双轨共存与三级自动回退架构}：
+在真实运行的线上系统中，第一问的确定性算法与第二问的智能模型并非替代关系，而是组合成\textbf{“L0 确定性护栏 + L1 智能时序预警 + L2 人工审核台”的双轨架构}（图~\ref{fig:q3_arch}）：
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.99\linewidth]{figures/fig4_q3_architecture.pdf}
-  \caption{真实运行系统的双轨共存、三级熔断回退与人机权力边界架构图。第一问方案构成 L0 毫秒级硬护栏与零 GPU 降级底座，第二问方案构成 L1 异步提前预警主引擎，二者经预算门控后仅向 L2 人工审核台输出带证据链的预审工单，物理阻断自动封号链路。}
+  \includegraphics[width=0.98\linewidth]{figures/fig4_q3_architecture.pdf}
+  \caption{真实运行系统的双轨共存、三级降级回退与人机职责边界架构。}
   \label{fig:q3_arch}
 \end{figure}
 
-\begin{enumerate}[leftmargin=2em,itemsep=2pt,topsep=2pt]
-  \item \textbf{快慢双轨协同组织（Coexistence）：}
-  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
-    \item \emph{L0 快路径（第一问确定性算法常驻在线）：}一方面用哈希词表与正则规则在毫秒级同步拦截明确的违法黑产、刷屏 Flood 攻击（无需等待整点聚箱，零 GPU 成本，100\% 可审计）；另一方面用单调队列与环形计数器持续维护无模型的滑动极值、连续越阈状态与\textbf{确定性 24h 冷却锁 + 每日预算硬计数器}——无论上游 AI 输出多高的概率，只要当日预算已满或处于冷却期内，L0 门控直接硬性拦截。
-    \item \emph{L1 慢路径（第二问智能模型整点异步推理）：}每小时末聚箱提取 17 维因果序列输入 CNN-BiLSTM，计算未来 24h 升级风险 $\hat{p}_t$；触发预警时必须同步打包\textbf{可解释证据链}（该小时 Top-5 高分尾部原帖链接 + 攻击/愤怒/分歧三分量各自百分位贡献占比）送入 L2 人工研判台。
-  \end{itemize}
-
-  \item \textbf{三级自动熔断与回退机制（Graceful Fallback）：}
-  由独立于模型之外的“在线健康审计与漂移哨兵”实时监控三类指标，一旦异常立即降级回退（表~\ref{tab:fallback}）：
-\end{enumerate}
+\begin{itemize}[leftmargin=1.8em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{双轨日常共存：}L0 快路径运行第一问的确定性方法，负责毫秒级明确违禁词/刷屏硬规则拦截，并用无 GPU 依赖的单调队列与计数器强制执行 24h 冷却锁和每日工单上限；L1 慢路径每小时聚合特征运行 CNN-BiLSTM，输出未来 24h 升级概率，同时附带该小时 \textbf{Top-5 高分评论原文及攻击/愤怒/分歧三分量占比}作为证据包推送至 L2 人工审核台。
+  \item \textbf{三级自动回退机制：}针对第二问识别出的失效场景，独立监控模块按表~\ref{tab:fallback} 执行自动降级与恢复。
+\end{itemize}
 
 \begin{table}[htbp]
   \centering
-  \caption{双轨运行系统的三级异常检测、自动回退路径与恢复条件}
+  \caption{双轨系统的三级异常监测、回退方案与恢复条件}
   \label{tab:fallback}
   \footnotesize
   \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{4.5cm} Y >{\raggedright\arraybackslash}p{3.4cm}}
     \toprule
-    \textbf{回退级别} & \textbf{触发哨兵条件（对应第二问失效点）} & \textbf{自动回退执行动作（Fallback Action）} & \textbf{解除熔断与恢复条件} \\
+    \textbf{回退级别} & \textbf{触发条件（对应第二问失效点）} & \textbf{自动回退动作} & \textbf{恢复条件} \\
     \midrule
-    \textbf{一级：时效/算力回退} & 消息队列积压致流输入延迟 $>1\text{h}$（RQ5 证实延迟致 AP 显著衰减），或 GPU 推理超时 $>30\text{s}$ & 立即旁路 CNN-BiLSTM，无缝切换至 \textbf{L0 经验证集校准阈值的滑动窗口持续性规则}（纯 CPU 内存计算） & 流延迟恢复至 $<5\text{min}$ 且连续 3 个整点心跳健康检查通过 \\
-    \addlinespace[4pt]
-    \textbf{二级：分布漂移回退} & 近 7 天输入特征 PSI $>0.25$，或实际报警率连续突破预算上限 $1.5\times$（如突发全站级大事件致基率飙升） & 冻结深度网络权重，降级至\textbf{低自由度线性摘要基线（Summary LogReg）或动态分位数规则}，告警提示人工重校准 ECDF & 在最近无泄漏滚动训练窗上重拟合 ECDF 与验证阈值并通过回放审计 \\
-    \addlinespace[4pt]
-    \textbf{三级：冷启动回退} & 新开设讨论版块运行不满 $24\text{h}$（缺少序列回看窗口 $L=24$）或缺乏历史校准分布 & 由 \textbf{第一问词典哈希计分 + 单调队列滑动极值规则}全权托管早期监控 & 累积满初期校准样本窗与 $24\text{h}$ 连续非空序列后平滑切入 L1 双轨态 \\
+    \textbf{一级：延迟/算力回退} & 流数据积压延迟 $>1\text{h}$，或 GPU 推理超时 $>30\text{s}$ & 旁路深度模型，切换至 \textbf{L0 经验证集校准阈值的滑动窗口持续性规则}（纯 CPU 计算） & 延迟恢复至 $<5\text{min}$ 且连续 3 个整点健康检查正常 \\
+    \addlinespace[3pt]
+    \textbf{二级：分布漂移回退} & 近 7 天特征 PSI $>0.25$，或实际报警率连续超出预算上限 $1.5\times$ & 停用深度网络，降级为\textbf{低复杂度线性基线（Summary LogReg）或动态分位数阈值}，提示重校准 ECDF & 在最近无泄漏滚动窗口重拟合校准参数并通过回放测试 \\
+    \addlinespace[3pt]
+    \textbf{三级：冷启动回退} & 新建版块运行不足 $24\text{h}$ 或缺少历史校准样本 & 由\textbf{第一问词典计分与单调队列极值规则}先行托管 & 攒够初期校准样本与连续 $24\text{h}$ 观测后切入双轨模式 \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\subsection{多目标冲突时的显式取舍规则}
+\subsection{目标冲突时的取舍规则}
 
-在真实治理中，效率与公平、精度与可解释性、检出覆盖率与提前时间必然冲突。我们确立三条硬性取舍准则：
-
-\begin{enumerate}[leftmargin=2em,itemsep=2pt,topsep=2pt]
-  \item \textbf{效率 vs. 公平（审核效率与少数派/争议议题表达公平）——“处置非对称与个体/议题基线校准原则”：}
-  自动误封一位正常表达用户的社会信任损失，远大于审核员多看一眼误报工单的人力成本（代价严重非对称）。因此：\textbf{(1) 提召回率只能加人工工单，绝不联动自动惩罚}；\textbf{(2) 防范议题与群体偏见}——借鉴我们在 RQ2 中对 7,402 名作者开展的“同一作者内部配对检验”及疑似 shadowban 账号剥离审计，在生产系统中同时展示“该讨论相对所属技术板块历史基线的超额偏离度”，防止系统将本身措辞直率的底层系统编程争论（如 Linux 内核或语言之争）系统性歧视为违规高危区。
-  \item \textbf{精度 vs. 可解释性（黑盒预测能力与人工可行动性）——“证据链强制绑定与置信区间奥卡姆剃刀原则”：}
-  对一线审核员而言，一个只输出 \texttt{risk=0.84} 却指不出“哪几条评论、在吵什么”的端到端巨型黑盒大模型毫无可行动性（Actionability）。因此：\textbf{(1) 架构上坚持“可解释三分量显式构念层 + 轻量时序网络”的灰盒路线}，拒绝不可归因的黑盒；\textbf{(2) 模型选型执行奥卡姆剃刀规则}——当高复杂度模型与更简单或误报更低的模型在 24h 移动块 Bootstrap 下 95\% 置信区间重叠时（例如跨时段 RQ4 中 CNN-BiLSTM 与 Summary LogReg 区间跨零，或 RQ6 中仅 2.6 万参数的 AVH-Net 以少检出 1 个事件换取更低误报率 $0.169$ 次/天与更长提前量 $+2.0\text{h}$），生产环境优先选择参数更少、误报更低、更易维护的模型。
-  \item \textbf{检出覆盖率 vs. 预警提前量——“按人力班次动态切换双预算档位原则”：}
-  实证表明预算从 $0.30$ 次/天收紧至 $0.10$ 次/天时，CNN-BiLSTM 误报比从 $0.548$ 大幅改善至 $0.286$（日均仅 $0.044$ 次误报），但总检出从 $73.7\%$ 降至 $39.5\%$。系统据此设置双档开关：工作日白班人力充足时运行 $0.30$ 次/天“广覆盖巡检档”；夜间或节假日值班切换至 $0.10$ 次/天“高确信度精锐档”。
+\begin{enumerate}[leftmargin=2em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{效率与公平冲突——非对称处置与板块基线参照：}误封正常发言的代价远高于后台人工核查一次误报的成本。因此提高召回率只能增加人工预审工单，不触发自动限流；同时参照同一作者及所属板块的历史基线偏离度（类似实验中 7,402 名作者内部配对控制），避免将措辞直率的技术讨论误判为违规。
+  \item \textbf{精度与可解释性冲突——证据链绑定与奥卡姆剃刀规则：}审核员无法依据单一黑盒概率采取行动，所有预警工单必须绑定 Top-5 触发评论与三分量贡献度；当复杂模型与简单模型在 24h 移动块 Bootstrap 下置信区间重叠时（如跨时段评估中 CNN-BiLSTM 与 Summary LogReg 区间跨零，或 AVH-Net 以更少参数取得更低误报率 $0.169$ 次/天），优先选用参数更少、更易解释的模型。
+  \item \textbf{覆盖率与低误报冲突——分时段双预算切换：}实验表明预算由 $0.30$ 收紧至 $0.10$ 次/天时，误报比从 $0.548$ 降至 $0.286$，检出率由 $73.7\%$ 降至 $39.5\%$。白班人力充足时采用 $0.30$ 次/天保覆盖，夜间低人力时段切换至 $0.10$ 次/天降误报。
 \end{enumerate}
 
-\subsection{潜在系统性风险与向相邻工程问题的推广}
+\subsection{潜在风险与向相邻问题的推广}
 
-\noindent\textbf{1. 仍需警惕的三类深层风险：}
-\begin{itemize}[leftmargin=1.8em,itemsep=1pt,topsep=2pt]
-  \item \emph{施为性预测与反馈回路污染（Performative Feedback Loop）：}当审核员根据 L1 提前预警成功介入降温后，原本会在 3 小时后爆发的持续事件被消弭于无形；若后续重训练时直接将该窗口记为“负例（误报）”，模型将学到错误的反向梯度而自我退化。必须在日志中将\textbf{“人工已干预窗口”打标隔离}，不作为自然负例回流。
-  \item \emph{自动化偏见（Automation Bias）：}审核员长期面对系统标红的“高风险工单”，可能产生先入为主的有罪推定。界面设计应隐藏刺眼的红字概率，改为中性展示“讨论热度与分歧升温提示 + 双方代表性原帖对照”。
-  \item \emph{对抗性阈值试探：}有组织的刷榜或引战团队可能逆向摸清 24h 冷却窗口，在一次轻微触发冷却后集中发起真正攻击——因此冷却锁只针对“常规温和预警队列”，L0 硬违规词表与速率限制永不进入冷却豁免。
-\end{itemize}
+\noindent\textbf{1. 潜在运行风险：}
+(1) \emph{干预反馈偏差}：人工提前介入平息冲突后，该窗口不再出现持续高值，若后续直接作为负例重训会误导模型，需对已干预样本单独打标隔离；
+(2) \emph{自动化偏见}：审核员可能因高风险标签产生先入为主的判断，界面应淡化原始分数、突出原帖上下文；
+(3) \emph{冷却期规避}：恶意用户可能利用 24h 冷却间隙集中灌水，因此 L0 明确违规词与频率限制不受冷却锁豁免。
 
-\noindent\textbf{2. 向相邻真实工程问题的同构推广（结合本人亲历工程实践）：}
-本文凝练出的\textbf{“L0 确定性规则兜底 $\to$ L1 无监督/多源特征时序智能排序 $\to$ 注意力预算约束下的人工闭环与异常回退”}绝不仅限于舆情治理，它是一套普适的计算系统工程范式，可直接迁移至作者在两段实习实战中亲历的相邻问题：
-
-\begin{itemize}[leftmargin=1.8em,itemsep=2.5pt,topsep=2pt]
-  \item \textbf{相邻推广一：政务护网行动与企业 SOC 安全告警研判}（源于作者担任\emph{宁夏回族自治区水利局护网行动攻击队队长}、开展 20+ 业务系统渗透测试并开发 AI 自动化渗透测试 Agent 的实战经验）。
-  在安全运营中心（SOC）中，传统 WAF/IDS 依赖静态正则特征签名（对应\textbf{第一问}），面对每日百万级扫描请求要么产生海量误报淹没值守人员，要么漏掉多步组合的业务逻辑鉴权漏洞；引入大语言模型与时序攻击链关联 Agent（对应\textbf{第二问}），可将离散的指纹探测、API 越权尝试按资产暴露面做同源归并与高危利用链预测；而在真实系统落地时（对应\textbf{第三问}），绝对禁止 AI 自动切断政务核心水利调度业务接口（防拒绝服务误伤），而是按安全专家每日复核配额推送含复现证据链的高危工单，且当 LLM 接口超时或遭遇 Prompt 注入时无缝回退至确定性扫描工具流水线。
-  \item \textbf{相邻推广二：商用车队安全风控与出险赔付风险预警}（源于作者在\emph{上海中安电子信息科技有限公司}担任数据工程师实习生、基于 7,188 条出险明细设计车队事故赔付金额预测模型与风控月报自动化系统的实践）。
-  传统车队风控依靠“急刹/超速违章次数阶梯扣分表”（对应\textbf{第一问}），颗粒度粗糙；引入 LLM 从非结构化事故描述中抽取 11 维态势特征并训练 XGBoost 分位数回归模型（对应\textbf{第二问}），成功将赔付预测 MAE 从基线 \textbf{11,541 元降至 7,604 元}；但我们在误差复盘中也发现了与本文高度一致的\textbf{失效边界}——树模型预测分布存在“向均值回归”（预测标准差仅为真实值的 35\%），且报案初期缺乏核心部件维修单与人伤鉴定等决定性变量。因此在实际核保风控系统组织中（对应\textbf{第三问}），日常中小额风险画像由分位数模型自动分层并经确定性 JSON 校验规则（\texttt{.validation.json}）生成风控报告，而一旦触碰“疑似人伤/特种车辆碰撞”等长尾高损硬规则特征，立即旁路回归均值预测，强制转入人工核保专员绿色通道。
+\noindent\textbf{2. 向相邻工程问题的推广（结合本人实际经历）：}
+这套“确定性规则兜底 $\to$ 数据驱动风险排序 $\to$ 预算约束人工复核与异常回退”的思路可直接推广至两类相邻问题：
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+  \item \textbf{网络安全护网与告警研判}（结合本人担任宁夏水利局护网行动攻击队队长、测试 20+ 业务系统及开发自动化渗透测试 Agent 的经历）：传统 WAF 静态正则规则（第一问）面对大量请求易漏报逻辑漏洞或产生大量误报；引入大模型与时序攻击链关联（第二问）可对多步探测与越权行为做同源归并和风险排序；落地时（第三问）严禁模型自动关停核心水利业务接口，必须按安全人员复核配额输出带复现证据的工单，并在接口超时或异常时回退至确定性扫描流程。
+  \item \textbf{商用车队事故风险评估与赔付预测}（结合本人在上海中安电子信息科技有限公司数据工程师实习、基于 7,188 条出险数据设计赔付预测模型的经历）：固定违章扣分阶梯表（第一问）难以刻画复杂路况；结合非结构化事故描述提取特征与 XGBoost 分位数回归（第二问）可将赔付预测 MAE 由 \textbf{11,541 元降至 7,604 元}；但模型存在预测向均值收缩（预测标准差仅为真实值的 35\%）且初期缺少人伤和核心维修单特征的局限，因此实际业务系统（第三问）通过确定性校验规则拦截涉及人伤或特种车辆的长尾案件，强制转交人工核保处理。
 \end{itemize}
 
 % ═══════════════════════════════════════════════════════════════════════
 % 第四问｜谈谈收获（自由发挥，不计分）
 % ═══════════════════════════════════════════════════════════════════════
-\section{第四问｜谈谈收获：当计算思维成为人工智能不迷失的锚点}
+\section{第四问｜谈谈收获}
 
-走完“让它可计算 $\to$ 让它可智能 $\to$ 重新定义它”这三级阶梯，对我而言不仅是一次期末作业的推演，更像是对自己过去十个月做社交媒体冲突预警科研、写代码踩坑、推翻重来全过程的一次彻底复盘。
+以前我习惯把传统算法和人工智能当成两类相对独立的方法，觉得队列、动态规划这类确定性算法主要用来做规则明确的题目，遇到自然语言或复杂时间序列直接用深度学习模型就行。顺着这次作业把同一个预警问题从第一问推到第三问，我最大的感受是计算思维和人工智能其实是前后衔接、互相依赖的关系。第一问的计算思维负责把模糊的现实问题定义清楚，确定输入输出、时间先后顺序和评价标准；第二问的人工智能是在特征没法靠人工规则写全、未来情况存在不确定性的时候，利用历史数据去估计风险概率。如果前面计算思维的问题定义或时间边界没卡严，后面的模型再复杂也很容易出错；而且放到第三问的真实系统里，确定性算法依然要承担限流、预算控制和故障回退的任务，并不是有了神经网络就可以替代传统算法。
 
-\noindent\textbf{哪一步最卡、哪一步彻底改变了我原来的想法？}
+整个探索过程中最卡的一步，是早期处理稀疏评论数据时怎么都做不出预测效果。最开始我在评论量较少的话题数据上直接用深度神经网络回归预测原始冲突分数，换了好几种网络结构和超参数，测试集 $R^2$ 一直停在 $0$ 附近，当时一度以为是模型代码写错了。后来退回去检查时间箱本身的分半信度才想明白，单小时只有几条评论时，聚合分数的波动大部分来自随机抽样噪声，数据本身就没有稳定的时间相关性，直接上复杂模型不可能学出规律。改变我原有想法最多的是对比实验里的两个发现：一是在复现部分舆情预测论文采用的“滑动窗口随机划分”时，发现仅仅因为相邻 24 小时窗口高度重叠，测试集 AP 就会从严格按时间划分的 $0.3873$ 变成 $0.9979$，表面指标很高但实际是数据泄漏；二是发现在平滑状态任务上，只要给最简单的阈值持续性基线赋予和分类器相同的验证集调阈值步骤，它在不少平稳时段的表现并不比复杂模型差。这两次经历让我意识到，严格保证时间因果无泄漏、把简单基线做公平，比单纯追求复杂模型架构重要得多。
 
-坦白讲，在刚开始接触科研和深度学习时，我曾抱有一种典型的“唯模型论”幻觉：觉得传统算法课上的队列、动态规划和简单统计规则都是“古典玩具”，面对现实世界的自然语言和复杂序列，只要叠上够深的 Transformer 或 CNN-BiLSTM，大力出奇迹就能解决一切。
-
-狠狠教育我的，是本研究早期阶段连续撞上的\textbf{两堵南墙}。
-第一堵墙是\textbf{“信噪比的墙”}：最早我在 20 个稀疏话题评论流上直接用深度网络去回归预测原始冲突指数的连续数值，调了无数超参数、换了十几种架构，测试集 $R^2$ 始终死死钉在 \textbf{$0$ 附近}。当时我一度怀疑是不是梯度断了或者代码写出了低级 Bug。直到退回计算思维最朴素的第一性原理——给时间箱做随机对半拆分的\textbf{分半信度检验}——我才恍然大悟：当单箱只有寥寥数条评论时，观测值本身 70\% 以上都是随机抽样噪声，连信号自身都不具备时间一致性，再精巧的神经网络也不可能从纯白噪声里凭空变出可预测性！
-
-第二堵墙，也是\textbf{彻底改变我学术观与工程观的一刻}，发生在复现文献对比实验的时候。当时看到不少舆情预测论文报告了高达 $0.90$ 以上的惊人精度，我按它们常用的“先提取全部滑动时间窗口，再随机 \texttt{train\_test\_split}”跑了一遍自己的 Hacker News 数据——屏幕上跳出的测试集 AP 竟然高达 \textbf{0.9979}！那一瞬间我没有狂喜，反而感到一阵后背发凉：因为紧接着改回严格按日历时间先后切分、剔除跨界标签窗口后，同一个模型的 AP 瞬间掉回 \textbf{0.3873}。不仅如此，在早期的平滑风险状态分类实验里，我还发现过一个更扎心的“Persistence 陷阱”：如果只让机器学习分类器在验证集上调优决策阈值，却把确定性持续性基线锁死在默认自然阈值上，分类器看似召回率大胜；可一旦赋予那个最笨的确定性基线\textbf{完全平等的验证集调阈值权利}，在重度平滑序列上它的 F1 竟然反超了分类器！
-
-\warnbox{走完三级之后的全新理解：计算思维与人工智能究竟是什么关系？}{%
-  过去我以为“计算思维”和“人工智能”是先后替代的两代范式：先学确定性算法，等确定性算法不够用了，就扔掉它换人工智能。走完这三问我才真正想通：\textbf{人工智能从来不是对计算思维的替代，计算思维恰恰是人工智能赖以立足的“宪法”与“锚点”。}
-}
-
-具体来说，第一问训练的\textbf{“输入输出边界定义、不变式证明、因果顺序约束与复杂度预算”}，在进入第二问的 AI 时代后非但没有过时，反而变得更加致命——没有第一问对时间因果边界的严苛形式化，AI 就会在随机划分的重叠窗口里靠“偷看未来”刷出 $0.9979$ 的虚假繁荣；没有第一问对确定性基线（如单调队列与校准持续性规则）的公平对照，我们甚至分不清深度网络几万个参数学到的究竟是真正的跨期前兆，还是仅仅复读了一遍当前时刻的状态值。
-
-而从第二问迈向第三问，则让我看清了技术人的谦卑。不论是在 Hacker News 上看到 $\text{FAR}=0.548$ 背后那些激烈却真诚的技术争鸣，还是在水利局护网和上海中安做车队赔付建模时看到模型在极端长尾样本前的无力，都让我越来越确信：\textbf{真正成熟的智能系统工程，从来不是追求把人从回路里踢出去的全自动黑盒，而是用第一问的确定性算法铸造不会失控的安全底盘，用第二问的数据与智能去拓展人类感知的提前量，最后用第三问的边界意识把关乎公平与价值的裁决权稳稳交还给人。}
-
-仍留在心底未完全解决的疑问也有很多：比如在第三问提到的“施为性预测”下，当审核员的每一次提前降温都在抹除未来原本会发生的冲突正例时，我们该如何利用反事实因果推断（Counterfactual Inference）在不牺牲社区安全的条件下持续更新预警模型？又比如如何将全站流预警下沉到成千上万棵并发演化的单帖讨论树（Thread-level）而不被稀疏噪声淹没？这些未尽的问题，正是驱动我继续探索计算社会科学与可信智能系统的最大乐趣所在。
+目前还有两个实际问题没有完全解决。第一是人工干预带来的样本偏差问题：如果系统真正上线运行，审核员根据早期报警提前介入引导后，原本会升级成持续冲突的事件可能就不会发生了，后续更新模型时如果把这些窗口直接当成误报负例，模型就会学偏，这部分受干预数据该怎么合理利用还没有很好的方案。第二是预警粒度问题：目前实验是在全站小时级聚合流上做的，虽然保证了每小时有几百条评论的样本密度，但离直接定位单个帖子的早期冲突还有距离，如果细化到单帖讨论串级别，怎么在评论稀疏的情况下维持稳定预警还需要继续尝试。
 
 % ═══════════════════════════════════════════════════════════════════════
-% 提交说明要求的 AI 工具使用声明与开源复现说明
+% 提交说明要求的 AI 工具使用说明
 % ═══════════════════════════════════════════════════════════════════════
-\section*{附录：复现仓库与 AI 工具使用说明}
-\addcontentsline{toc}{section}{附录：复现仓库与 AI 工具使用说明}
+\section*{AI 工具使用说明}
 
-\noindent\textbf{1. 线上 GitHub 仓库与复现资产：}
-\begin{itemize}[leftmargin=1.8em,itemsep=1pt,topsep=2pt]
-  \item \textbf{本大作业完整源码、算法追踪脚本与论文编译仓库：}\\
-  \url{https://github.com/Megalomanian/computational-thinking-final}（包含第一问双阶段确定性求解器 \path{scripts/q1_deterministic_solver.py}、12 小时实例完整追踪数据 \path{results/q1_trace.json}、全套矢量绘图代码 \path{scripts/generate_figures.py} 及本文 \LaTeX{} 源码 \path{main.tex}，支持一键复现全部数值与图表）。
-  \item \textbf{第二问底层三年全站实证研究代码仓库：}\\
-  \url{https://github.com/Megalomanian/conflict-early-warning}（基于 OpenIndex Hacker News 2020--2022 公开归档数据）。
-\end{itemize}
-
-\noindent\textbf{2. AI 工具使用说明（响应作业提交要求）：}
-在本次期末大作业完成过程中，作者严格坚持\textbf{“个人顶层思维与真实科研/工程积累主导，AI 工具辅助编码排版”}的原则，具体使用环节声明如下：
-\begin{itemize}[leftmargin=1.8em,itemsep=1.5pt,topsep=2pt]
-  \item \textbf{由作者本人独立把控的顶层设计与实证基础：}核心选题确立、从本人第一作者在投论文（Hacker News 三年 1,057 万条评论流冲突预警研究）及两段真实实习经历（宁夏水利局护网行动、上海中安车队赔付预测建模）到课程三问的映射构思、核心科学论点（协议泄漏审计、Persistence 基线陷阱、非对称人机权责边界）以及第四问的科研踩坑反思，均源于作者本人的真实研究实践与独立思考。
-  \item \textbf{使用 AI 工具的具体工具与辅助环节：}使用了 \textbf{Google Antigravity（底层模型为 Gemini）}辅助完成以下工作：\textbf{(1)} 协助将第一问构思的“词典计分 + 单调双端队列 + 冷却期约束一维动态规划”实现为规范的 Python 验证脚本并自动校验 12 小时微型实例状态表；\textbf{(2)} 辅助编写 Matplotlib 矢量图排版脚本，将既有实验结果与系统双轨回退架构统一绘制为中文出版级配图；\textbf{(3)} 辅助 \LaTeX{} 宏包排版优化、伪代码格式化与部分段落的书面语顺畅度润色。
-  \item \textbf{核验把控：}作者已对全部算法伪代码、命题证明、追踪表每一步数值、实证引用数据及正文观点进行逐项复核，确保无事实幻觉与逻辑偏离，并对全文内容承担全部学术责任。
-\end{itemize}
+本文的选题设计、核心实验数据及工程迁移案例均基于本人前期在社交媒体评论流风险预警方向的科研实践，以及在政务护网渗透测试、商用车队事故赔付预测实习中的实际经历独立完成。作业完成过程中，使用 Google Antigravity（Gemini）辅助编写了第一问小规模实例验证脚本与实验结果绘图代码，并用于 \LaTeX{} 排版调整与文字校对；全文建模逻辑、实验数值与核心论述均由本人逐项核对把控。
 
 \end{document}

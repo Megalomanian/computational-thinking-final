@@ -329,7 +329,7 @@ def make_fig3_q2_failure_audit() -> None:
     ax2.set_xticklabels(arch, fontsize=8.5)
     ax2.set_ylim(0.0, 1.25)
     ax2.set_ylabel("同目标测试集 AP")
-    ax2.set_title("(b) 随机划分协议泄漏幻觉")
+    ax2.set_title("(b) 随机划分协议泄漏对比")
     ax2.grid(axis="y", linestyle=":", alpha=0.5)
     ax2.legend(loc="upper left", fontsize=7.3, frameon=True, facecolor="white", framealpha=0.95)
 
@@ -426,7 +426,7 @@ def make_fig4_q3_architecture() -> None:
     # 4. 在线健康与三级熔断监控器
     draw_box(
         24.5, 0.8, 25.5, 8.2,
-        "在线健康审计与漂移哨兵",
+        "在线健康审计与漂移监控",
         "① 流延迟 $>1\\mathrm{h}$ 或算力超时  ② ECDF 分位漂移/报警超限\n③ 新版块冷启动历史 $<24\\mathrm{h}$（任一触发即自动降级）",
         fc="#FDEDEC", ec=C_RED, tc=C_RED, title_fs=8.8, body_fs=7.4
     )
